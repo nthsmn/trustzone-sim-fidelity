@@ -1,0 +1,39 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN covert-channel
+running: covert_recv 1024 150 2 0
+bound to cpu 2
+TEE impl_id=1 impl_caps=1 gen_caps=0xd
+shm: id=1 size=65536 at 0xffff828b7000
+session opened: 1
+TA initialised (ways=4 way_size=8192 line=64 shm=65536 bytes)
+
+=== simulation Prime+Count ===
+level=L2 event=0x17  working set=1024 KiB (16384 lines)  bits=150  cpu=2
+pmu_available=1
+bit 0 -> TA reads 64 KiB (expect MANY refills / slower probe)
+bit 1 -> TA reads  1 KiB (expect FEW  refills / faster probe)
+
+[ 0] bit=1 refills=10038 probe_ns=848929
+[ 1] bit=0 refills=12796 probe_ns=1048167
+[ 2] bit=1 refills=9065 probe_ns=773271
+[ 3] bit=1 refills=10230 probe_ns=859499
+[ 4] bit=0 refills=12538 probe_ns=1036446
+[ 5] bit=0 refills=14729 probe_ns=1157323
+[ 6] bit=0 refills=12567 probe_ns=1040896
+[ 7] bit=1 refills=11996 probe_ns=926693
+
+refills by transmitted bit:
+  bit=0: n= 70 mean=  12343.2 sd=   559.0
+  bit=1: n= 80 mean=   8578.5 sd=   583.0
+probe time (ns) by transmitted bit:
+  bit=0: n= 70 mean=1019296.2 sd= 34472.3
+  bit=1: n= 80 mean= 734439.0 sd= 38635.0
+
+COVERT pmu_available=1
+COVERT refill_polarity=1 time_polarity=1
+COVERT event=0x17 level=L2 kib=1024 bits=150 control=0
+COVERT refill_mean0=12343.243 refill_mean1=8578.513 refill_d=6.592 refill_acc=100.0
+COVERT time_mean0=1019296.2 time_mean1=734439.0 time_d=7.780 time_acc=97.3
+COVERT throughput_bps=633.6
+ASILOMAR-END covert-channel rc=0
+ASILOMAR-WORKLOAD-DONE

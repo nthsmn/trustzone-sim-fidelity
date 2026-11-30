@@ -1,0 +1,52 @@
+description = "Flush+Reload single-line cache channel (no TEE): flush two sets of lines with DC CIVAC, a victim touches the set chosen by a secret bit, the attacker times a reload of set 0."
+requires_guest_bin = true   # execs a receiver staged into the guest rootfs
+needs_tee = false
+timeout = 3600
+
+# The gate. flush_works=0 means the flushed and resident probes are
+# indistinguishable: the platform shows no effect of the flush, and the
+# accuracy beside it means nothing.
+[[metrics]]
+name = "flush_works"
+regex = "FR flush_works=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "pmu_available"
+regex = "FR flush_works=[0-9]+ pmu_available=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "t_hit"
+regex = "FR t_hit=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_miss"
+regex = "t_miss=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_cohens_d"
+regex = "FR time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "time_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_mean0"
+regex = "FR time_mean0=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_mean1"
+regex = "time_mean1=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "cycle_cohens_d"
+regex = "cycle_d=(-?[0-9.]+)"
+group = 1

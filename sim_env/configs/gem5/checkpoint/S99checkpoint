@@ -1,0 +1,37 @@
+#!/bin/sh
+# gem5 checkpoint init hook.
+#
+# The work runs in a detached background process so that init returns (S99 is
+# the last script) and the system is idle at the login prompt before the
+# checkpoint is taken. A checkpoint taken from an idle guest resumes cleanly.
+#
+# Background sequence:
+#   1. start tee-supplicant, so the checkpoint holds a TEE-ready guest
+#   2. wait, then print ASILOMAR-CHECKPOINT-READY
+#   3. `m5 --inst checkpoint`: gem5 writes the checkpoint; a restored guest
+#      resumes right after this call
+#   4. `m5 --inst readfile`: fetch the workload script supplied by the host
+#   5. run it between ASILOMAR-WORKLOAD-START and ASILOMAR-WORKLOAD-DONE
+#
+# --inst selects the instruction-based m5op interface. The default
+# address-based one needs an m5ops MMIO device that this system does not map.
+case "$1" in
+start)
+	(
+		if [ -x /usr/sbin/tee-supplicant ] && ! pidof tee-supplicant >/dev/null 2>&1; then
+			/usr/sbin/tee-supplicant -d /dev/teepriv0 >/dev/null 2>&1 || true
+		fi
+		# Let init finish and the system go idle before checkpointing.
+		sleep 3
+		echo "ASILOMAR-CHECKPOINT-READY"
+		m5 --inst checkpoint || true
+		m5 --inst readfile > /tmp/workload.sh 2>/dev/null || true
+		if [ -s /tmp/workload.sh ]; then
+			echo "ASILOMAR-WORKLOAD-START"
+			sh /tmp/workload.sh
+			echo "ASILOMAR-WORKLOAD-DONE"
+		fi
+	) &
+	;;
+esac
+exit 0

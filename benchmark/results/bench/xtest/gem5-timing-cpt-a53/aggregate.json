@@ -1,0 +1,60 @@
+{
+  "setup": "gem5-timing-cpt-a53",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "xtest",
+  "repeat": 1,
+  "ok_count": 0,
+  "ok": false,
+  "wall_seconds_mean": 14701.0,
+  "metrics": {
+    "gem5.stats": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_available": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_cycles": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_instructions": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1d_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1d_tlb_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1i_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1i_tlb_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l2d_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "xtest_failed": {
+      "raw": null,
+      "n": 0
+    },
+    "xtest_subtests": {
+      "raw": null,
+      "n": 0
+    }
+  }
+}

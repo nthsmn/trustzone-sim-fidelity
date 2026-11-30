@@ -1,0 +1,7 @@
+# The build context is sim_env/docker; the repository is bind-mounted at run
+# time. These trees must never be copied into an image.
+sim_env/src/
+sim_env/build/
+benchmark/results/
+optee_images/
+.git/

@@ -1,0 +1,27 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "spectre-v1",
+  "ok": true,
+  "wall_seconds": 1.3,
+  "driver_rc": 0,
+  "metrics": {
+    "readout_works": "1",
+    "evict_mode": "flush",
+    "bytes_recovered": "1",
+    "recovery_acc": "12.5",
+    "t_touched": "0.44",
+    "t_untouched": "4.38",
+    "verdict": "LEAK_REPRODUCED"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/spectre-v1/blade3-a76/rep-3/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/spectre-v1/blade3-a76/rep-3/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

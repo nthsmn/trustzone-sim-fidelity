@@ -1,0 +1,57 @@
+description = "OP-TEE xtest regression suite under the PMU meter (full suite; XTEST_ARGS selects a subset). Records pass/fail and hardware counters."
+needs_tee = true
+# The full regression takes minutes on silicon and plain QEMU but exceeds the
+# 4 h timeout on the cache and timing models. Marked heavy so that
+# `--workloads all` skips it; pass --include-heavy to run it.
+heavy = true
+# A setup can override the timeout with its own `timeout` field.
+timeout = 14400
+
+# xtest pass/fail (the summary line hello-tee also parses)
+[[metrics]]
+name = "xtest_subtests"
+regex = "([0-9]+) subtests of which ([0-9]+) failed"
+group = 1
+[[metrics]]
+name = "xtest_failed"
+regex = "([0-9]+) subtests of which ([0-9]+) failed"
+group = 2
+
+# PMU counters from pmustat. pmu_available=0 on models without counters.
+# count=NA (event unsupported or never scheduled) fails the regex and gives null.
+[[metrics]]
+name = "pmu_available"
+regex = "PMU pmu_available=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_cycles"
+regex = "PMU name=\\S+ code=0x0*11 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_instructions"
+regex = "PMU name=\\S+ code=0x0*08 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_l1d_refill"
+regex = "PMU name=\\S+ code=0x0*03 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_l1i_refill"
+regex = "PMU name=\\S+ code=0x0*01 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_l2d_refill"
+regex = "PMU name=\\S+ code=0x0*17 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_br_mis_pred"
+regex = "PMU name=\\S+ code=0x0*10 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_l1d_tlb_refill"
+regex = "PMU name=\\S+ code=0x0*05 count=([0-9]+)"
+group = 1
+[[metrics]]
+name = "pmu_l1i_tlb_refill"
+regex = "PMU name=\\S+ code=0x0*02 count=([0-9]+)"
+group = 1

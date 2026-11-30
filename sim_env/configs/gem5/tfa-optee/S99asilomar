@@ -1,0 +1,19 @@
+#!/bin/sh
+case "$1" in
+start)
+	echo "=== ASILOMAR TEE SMOKE TEST START ==="
+	echo "--- /usr/sbin entries: $(ls /usr/sbin | wc -l)  /usr/bin entries: $(ls /usr/bin | wc -l)"
+	ls -l /usr/sbin/tee-supplicant /lib/ld-linux-aarch64.so.1 /usr/lib/libteec.so.2 2>&1
+	ls -l /dev/tee* 2>&1
+	if [ -x /usr/sbin/tee-supplicant ]; then
+		/usr/sbin/tee-supplicant -d /dev/teepriv0 2>&1
+		sleep 1
+	fi
+	optee_example_hello_world 2>&1
+	echo "hello_world exit code: $?"
+	xtest 1001 1004 2>&1
+	echo "xtest exit code: $?"
+	echo "=== ASILOMAR TEE SMOKE TEST DONE ==="
+	;;
+esac
+exit 0

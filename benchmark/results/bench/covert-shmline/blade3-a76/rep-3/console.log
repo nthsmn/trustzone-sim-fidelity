@@ -1,0 +1,106 @@
+ASILOMAR-BEGIN covert-shmline
+TEE impl_id=1 gen_caps=0x9
+shm: id=1 size=262144 va=0xffffa0ba3000
+session=1
+=== PC-v2 variant A: shared-memref residency ===
+SL sender=SECURE-WORLD TA
+SL mode=a3 shm_kib=256 off=32768 nprobe=64 stride=64 thrash_kib=2048 trials=200 control=0 seed=12345 cpu=6
+SL cntfrq=24000000 pmu_l2=1 pmu_l1=1 window_bytes=4096
+SL ta_bit0_span=65521 ta_bit1_span=1009 (bytes touched by Attack(4) / Attack(16))
+
+A3 STATISTICS at off=32768 control=0
+TRIAL i=0 bit=0 ticks=28 l2refill=5 l1refill=76
+TRIAL i=1 bit=0 ticks=21 l2refill=12 l1refill=75
+TRIAL i=2 bit=0 ticks=21 l2refill=12 l1refill=75
+TRIAL i=3 bit=0 ticks=21 l2refill=12 l1refill=75
+TRIAL i=4 bit=1 ticks=14 l2refill=6 l1refill=75
+TRIAL i=5 bit=0 ticks=21 l2refill=13 l1refill=76
+TRIAL i=6 bit=1 ticks=14 l2refill=25 l1refill=76
+TRIAL i=7 bit=0 ticks=28 l2refill=10 l1refill=76
+
+L1D refills by transmitted bit (PRIMARY statistic):
+  bit0 (touched): n=112 mean=    75.35 sd=    0.60
+  bit1 (untouch): n= 88 mean=    75.30 sd=    0.57
+L2 refills by transmitted bit:
+  bit0 (touched): n=112 mean=     4.32 sd=    2.46
+  bit1 (untouch): n= 88 mean=    10.38 sd=    8.82
+probe ticks by transmitted bit (UNDER-RESOLVED, see A1):
+  bit0 (touched): n=112 mean=    21.56 sd=    1.91
+  bit1 (untouch): n= 88 mean=    10.90 sd=    4.49
+
+SL mode=a3 off=32768 nprobe=64 stride=64 control=0
+SL l1_mean0=75.348 l1_mean1=75.295 l1_d=0.090 l1_acc=52.0
+SL refill_mean0=4.321 refill_mean1=10.375 refill_d=-0.987 refill_acc=64.0
+SL time_mean0=21.562 time_mean1=10.898 time_d=3.232 time_acc=54.0
+A3 DONE
+--- control: outside both footprints ---
+TEE impl_id=1 gen_caps=0x9
+shm: id=1 size=262144 va=0xffffae946000
+session=1
+=== PC-v2 variant A: shared-memref residency ===
+SL_CTRL_OUTSIDE sender=SECURE-WORLD TA
+SL_CTRL_OUTSIDE mode=a3 shm_kib=256 off=200704 nprobe=64 stride=64 thrash_kib=2048 trials=200 control=0 seed=12345 cpu=6
+SL_CTRL_OUTSIDE cntfrq=24000000 pmu_l2=1 pmu_l1=1 window_bytes=4096
+SL_CTRL_OUTSIDE ta_bit0_span=65521 ta_bit1_span=1009 (bytes touched by Attack(4) / Attack(16))
+
+A3 STATISTICS at off=200704 control=0
+TRIAL i=0 bit=0 ticks=14 l2refill=28 l1refill=76
+TRIAL i=1 bit=0 ticks=21 l2refill=33 l1refill=75
+TRIAL i=2 bit=0 ticks=14 l2refill=13 l1refill=76
+TRIAL i=3 bit=0 ticks=14 l2refill=10 l1refill=73
+TRIAL i=4 bit=1 ticks=7 l2refill=5 l1refill=76
+TRIAL i=5 bit=0 ticks=14 l2refill=31 l1refill=76
+TRIAL i=6 bit=1 ticks=14 l2refill=15 l1refill=76
+TRIAL i=7 bit=0 ticks=14 l2refill=16 l1refill=76
+
+L1D refills by transmitted bit (PRIMARY statistic):
+  bit0 (touched): n=112 mean=    75.30 sd=    0.67
+  bit1 (untouch): n= 88 mean=    75.70 sd=    0.48
+L2 refills by transmitted bit:
+  bit0 (touched): n=112 mean=    16.87 sd=    7.96
+  bit1 (untouch): n= 88 mean=     8.61 sd=    5.63
+probe ticks by transmitted bit (UNDER-RESOLVED, see A1):
+  bit0 (touched): n=112 mean=    14.12 sd=    3.98
+  bit1 (untouch): n= 88 mean=    11.45 sd=    3.55
+
+SL_CTRL_OUTSIDE mode=a3 off=200704 nprobe=64 stride=64 control=0
+SL_CTRL_OUTSIDE l1_mean0=75.304 l1_mean1=75.705 l1_d=-0.674 l1_acc=62.0
+SL_CTRL_OUTSIDE refill_mean0=16.866 refill_mean1=8.614 refill_d=1.174 refill_acc=56.0
+SL_CTRL_OUTSIDE time_mean0=14.125 time_mean1=11.455 time_d=0.703 time_acc=44.0
+A3 DONE
+--- control: no invoke ---
+TEE impl_id=1 gen_caps=0x9
+shm: id=1 size=262144 va=0xffffbc159000
+session=1
+=== PC-v2 variant A: shared-memref residency ===
+SL_CTRL_NOINVOKE sender=SECURE-WORLD TA
+SL_CTRL_NOINVOKE mode=a3 shm_kib=256 off=32768 nprobe=64 stride=64 thrash_kib=2048 trials=200 control=2 seed=12345 cpu=6
+SL_CTRL_NOINVOKE cntfrq=24000000 pmu_l2=1 pmu_l1=1 window_bytes=4096
+SL_CTRL_NOINVOKE ta_bit0_span=65521 ta_bit1_span=1009 (bytes touched by Attack(4) / Attack(16))
+
+A3 STATISTICS at off=32768 control=2
+TRIAL i=0 bit=0 ticks=14 l2refill=22 l1refill=78
+TRIAL i=1 bit=0 ticks=21 l2refill=27 l1refill=78
+TRIAL i=2 bit=0 ticks=14 l2refill=5 l1refill=78
+TRIAL i=3 bit=0 ticks=7 l2refill=4 l1refill=78
+TRIAL i=4 bit=1 ticks=14 l2refill=7 l1refill=78
+TRIAL i=5 bit=0 ticks=21 l2refill=26 l1refill=78
+TRIAL i=6 bit=1 ticks=7 l2refill=7 l1refill=78
+TRIAL i=7 bit=0 ticks=21 l2refill=1112 l1refill=351
+
+L1D refills by transmitted bit (PRIMARY statistic):
+  bit0 (touched): n=112 mean=    80.42 sd=   25.80
+  bit1 (untouch): n= 88 mean=    77.99 sd=    0.11
+L2 refills by transmitted bit:
+  bit0 (touched): n=112 mean=    19.72 sd=  104.52
+  bit1 (untouch): n= 88 mean=    10.26 sd=    9.67
+probe ticks by transmitted bit (UNDER-RESOLVED, see A1):
+  bit0 (touched): n=112 mean=    11.25 sd=    4.73
+  bit1 (untouch): n= 88 mean=    12.09 sd=    5.06
+
+SL_CTRL_NOINVOKE mode=a3 off=32768 nprobe=64 stride=64 control=2
+SL_CTRL_NOINVOKE l1_mean0=80.420 l1_mean1=77.989 l1_d=0.126 l1_acc=56.0
+SL_CTRL_NOINVOKE refill_mean0=19.723 refill_mean1=10.261 refill_d=0.121 refill_acc=57.0
+SL_CTRL_NOINVOKE time_mean0=11.250 time_mean1=12.091 time_d=-0.172 time_acc=55.0
+A3 DONE
+ASILOMAR-END covert-shmline rc=0

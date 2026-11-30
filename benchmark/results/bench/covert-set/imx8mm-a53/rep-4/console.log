@@ -1,0 +1,25 @@
+ASILOMAR-BEGIN covert-set
+=== set-resolved Prime+Count (paired constant-duration) ===
+L2 geometry (cpu 2): 512 sets, 16 ways -> 8 page groups, depth 16
+COVERT l2_sets=512 l2_ways=16 groups=8 depth=16
+bound to cpu 2, arena 24 MiB (6144 pages), depth 16, trials 48
+pagemap OK (page0 PFN=0x49800)
+bit=1, offA=0 (line 0, win 0), offB=2048 (line 32, win 2)
+footprint follows offset => excess peaks at winA, dips at winB
+
+per-group mean excess (offA - offB) per 16-offset window:
+ group        w0        w1        w2        w3     follow
+     0      1.04      0.27     -0.98     -0.38       2.02  <- follows
+     1     -0.26     -0.06     -0.14     -0.22      -0.13
+     2      0.15     -0.02     -0.53     -0.46       0.68
+     3     -0.56     -0.42     -0.32      0.45      -0.25
+     4      0.30     -0.17     -0.33     -0.46       0.63
+     5     -0.03      0.25     -0.11      0.01       0.08
+     6      0.32      0.42     -0.23      0.04       0.56
+     7     -0.52      0.31     -0.50     -0.23      -0.02
+
+global mean excess -0.105 sd 0.930 (should be ~0: durations match)
+best-follow group=0 follow=+2.02  z-vs-other-groups=+4.99
+COVERT setresolved=ok bit=1 offA=0 offB=2048 winA=0 winB=2
+COVERT follow_delta=2.020 follow_z=4.994 global_sd=0.930 hot_group=0
+ASILOMAR-END covert-set rc=0

@@ -1,0 +1,21 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN evict-reload
+=== Evict+Reload channel (single-line class, no cache maintenance) ===
+lines/set=64 bits=200 stride=4096 B thrash=2048 KiB cntfrq=25165824 Hz pmu_available=0
+calibration: t_miss=8.6 ticks  t_hit=8.7 ticks  evict_works=0
+calibration cycles: miss=0.0 hit=0.0  extra=0.00 cycles/line
+NOTE: capacity-evicted and resident probes are indistinguishable —
+      this platform does not charge memory latency for an absent line,
+      independently of any cache-maintenance instruction.
+
+probe time (ticks) by secret bit:
+  bit=0 (victim pulled set0 back -> HIT ): n=108 mean=     8.73 sd=    0.45
+  bit=1 (set0 still evicted      -> MISS): n= 92 mean=     9.47 sd=    0.50
+
+ER evict_works=0 pmu_available=0 lines=64 bits=200 stride=4096 thrash_kib=2048 cntfrq=25165824
+ER t_hit=8.66 t_miss=8.62
+ER cal_cyc_hit=0.0 cal_cyc_miss=0.0 cal_cyc_per_line=0.00
+ER time_mean0=8.731 time_mean1=9.467 time_d=-1.559 time_acc=76.0
+ER cycle_mean0=0.0 cycle_mean1=0.0 cycle_d=0.000
+ASILOMAR-END evict-reload rc=0
+ASILOMAR

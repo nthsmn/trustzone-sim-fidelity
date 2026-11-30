@@ -1,0 +1,180 @@
+{
+  "setup": "gem5-timing-cpt-a53",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "cache-curve",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 280.6,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 0.0383,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0383
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 55.08,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        55.08
+      ]
+    },
+    "dense_slowest": {
+      "mean": 2.1067,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2.1067
+      ]
+    },
+    "gem5.blocks": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "gem5.br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "gem5.cores_active": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4.0
+      ]
+    },
+    "gem5.cycles": {
+      "mean": 5068978438.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        5068978438.0
+      ]
+    },
+    "gem5.hostSeconds": {
+      "mean": 276.93,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        276.93
+      ]
+    },
+    "gem5.instructions": {
+      "mean": 156746083.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        156746083.0
+      ]
+    },
+    "gem5.l1d_refill": {
+      "mean": 22250879.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        22250879.0
+      ]
+    },
+    "gem5.l1d_tlb_refill": {
+      "mean": 1137956.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1137956.0
+      ]
+    },
+    "gem5.l1i_refill": {
+      "mean": 219812.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        219812.0
+      ]
+    },
+    "gem5.l1i_tlb_refill": {
+      "mean": 10226.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        10226.0
+      ]
+    },
+    "gem5.l2_accesses": {
+      "mean": 14045715.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        14045715.0
+      ]
+    },
+    "gem5.l2d_refill": {
+      "mean": 10860540.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        10860540.0
+      ]
+    },
+    "gem5.simInsts": {
+      "mean": 156746035.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        156746035.0
+      ]
+    },
+    "gem5.simSeconds": {
+      "mean": 1.267245,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.267245
+      ]
+    },
+    "gem5.simTicks": {
+      "mean": 1267244609500.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1267244609500.0
+      ]
+    },
+    "gem5.stats": {
+      "raw": "ok",
+      "n": 0
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 15.96,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        15.96
+      ]
+    }
+  }
+}

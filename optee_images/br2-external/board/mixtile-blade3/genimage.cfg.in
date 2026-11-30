@@ -1,0 +1,20 @@
+image sdcard.img {
+	hdimage {
+		partition-table-type = "gpt"
+	}
+
+	# Rockchip boot ROM looks for idbloader at sector 64 (32 KiB).
+	# u-boot-rockchip.bin is the binman output and already contains
+	# idbloader (TPL+SPL) followed by u-boot.itb (BL31 + OP-TEE + U-Boot).
+	partition loader {
+		in-partition-table = "no"
+		image = "u-boot-rockchip.bin"
+		offset = 32K
+	}
+
+	partition rootfs {
+		offset = 16M
+		image = "rootfs.ext4"
+		partition-uuid = %PARTUUID%
+	}
+}

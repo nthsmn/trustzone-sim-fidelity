@@ -1,0 +1,117 @@
+# NXP i.MX 8M Mini LPDDR4 EVKB (8MMINILPD4-EVKB) with OP-TEE.
+#
+# Boot chain: SPL (DDR training) -> BL31 (TF-A, opteed SPD)
+#             -> BL32 (OP-TEE @ 0xbe000000) -> BL33 (U-Boot) -> Linux
+#
+# Derived from buildroot's imx8mm-evk_defconfig, with OP-TEE, a persistent
+# ext4 rootfs and OpenSSH added, and the EVKB device tree selected.
+BR2_aarch64=y
+BR2_ARM_FPU_VFPV3=y
+# optee-test (xtest) requires C++ support in the toolchain.
+BR2_TOOLCHAIN_BUILDROOT_CXX=y
+BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_12=y
+
+BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_EUDEV=y
+BR2_TARGET_GENERIC_HOSTNAME="imx8mm-evkb"
+BR2_TARGET_GENERIC_ISSUE="OP-TEE on i.MX8M Mini EVKB"
+# Debug console is UART2 -> ttymxc1 on this board.
+BR2_TARGET_GENERIC_GETTY_PORT="ttymxc1"
+BR2_TARGET_GENERIC_ROOT_PASSWD="optee"
+# BR2_SYSTEM_DHCP is left off: the interfaces file it generates relies on
+# "wait-delay", which BusyBox ifupdown ignores, so DHCP would start before
+# the PHY has linked. The rootfs overlay provides /etc/network/interfaces
+# and a carrier-wait hook instead.
+# BR2_SYSTEM_DHCP is not set
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/imx8mm-evkb/rootfs-overlay"
+BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/imx8mm-evkb/post-build.sh"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="support/scripts/genimage.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="-c $(BINARIES_DIR)/genimage.cfg"
+
+# Linux
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.12.16"
+BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/imx8mm-evkb/linux-optee.fragment"
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_INTREE_DTS_NAME="freescale/imx8mm-evkb freescale/imx8mm-evk"
+BR2_LINUX_KERNEL_DTB_KEEP_DIRNAME=y
+BR2_LINUX_KERNEL_INSTALL_TARGET=y
+BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
+
+# NXP DDR training firmware (lpddr4_pmu_train_*.bin), consumed by SPL.
+BR2_PACKAGE_FREESCALE_IMX=y
+BR2_PACKAGE_FREESCALE_IMX_PLATFORM_IMX8MM=y
+BR2_PACKAGE_FIRMWARE_IMX=y
+BR2_PACKAGE_FIRMWARE_IMX_LPDDR4=y
+
+BR2_TARGET_ROOTFS_EXT2=y
+BR2_TARGET_ROOTFS_EXT2_4=y
+BR2_TARGET_ROOTFS_EXT2_SIZE="512M"
+
+# TF-A / BL31. SPD=opteed makes BL31 hand off to OP-TEE as BL32; the
+# OP-TEE binary itself is not embedded here, SPL loads it from the FIT.
+# BL32_BASE defaults to 0xbe000000 for imx8mm, matching OP-TEE below.
+BR2_TARGET_ARM_TRUSTED_FIRMWARE=y
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION=y
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION_VALUE="v2.12"
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_PLATFORM="imx8mm"
+# IMX_BOOT_UART_BASE must be UART2 = 0x30890000, the debug console. The
+# addresses are not in numerical order (UART1 0x30860000, UART2 0x30890000,
+# UART3 0x30880000), and UART3 is not wired to the debug connector.
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_ADDITIONAL_VARIABLES="SPD=opteed IMX_BOOT_UART_BASE=0x30890000"
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_BL31=y
+
+# OP-TEE OS (BL32). For mx8mmevk optee derives
+# CFG_TZDRAM_START = DRAM_BASE - TZDRAM_SIZE - SHMEM_SIZE + DDR_SIZE
+#                  = 0x40000000 - 0x1e00000 - 0x200000 + 0x80000000
+#                  = 0xbe000000, which matches TF-A BL32_BASE and U-Boot's
+# CONFIG_IMX8M_OPTEE_LOAD_ADDR. All three must agree.
+BR2_TARGET_OPTEE_OS=y
+BR2_TARGET_OPTEE_OS_LATEST=y
+BR2_TARGET_OPTEE_OS_NEEDS_DTC=y
+BR2_TARGET_OPTEE_OS_NEEDS_PYTHON_CRYPTOGRAPHY=y
+BR2_TARGET_OPTEE_OS_PLATFORM="imx"
+BR2_TARGET_OPTEE_OS_PLATFORM_FLAVOR="mx8mmevk"
+# Log level 4 (debug). Level 2 is enough for normal use.
+BR2_TARGET_OPTEE_OS_ADDITIONAL_VARIABLES="CFG_TEE_CORE_LOG_LEVEL=4"
+
+# U-Boot 2025.10: first release whose imx8mm binman description carries the
+# FIT "tee" node, so `make flash.bin` bundles OP-TEE. Its imx8mm_evk
+# defconfig already selects CONFIG_OPTEE and the PCA9450 PMIC used by the
+# EVKB (the older EVK used a BD71837 at a different address).
+BR2_TARGET_UBOOT=y
+BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
+BR2_TARGET_UBOOT_CUSTOM_VERSION=y
+BR2_TARGET_UBOOT_CUSTOM_VERSION_VALUE="2025.10"
+BR2_TARGET_UBOOT_BOARD_DEFCONFIG="imx8mm_evk"
+BR2_TARGET_UBOOT_NEEDS_DTC=y
+BR2_TARGET_UBOOT_NEEDS_PYLIBFDT=y
+BR2_TARGET_UBOOT_NEEDS_OPENSSL=y
+BR2_TARGET_UBOOT_NEEDS_GNUTLS=y
+BR2_TARGET_UBOOT_NEEDS_UTIL_LINUX=y
+BR2_TARGET_UBOOT_NEEDS_ATF_BL31=y
+BR2_TARGET_UBOOT_NEEDS_IMX_FIRMWARE=y
+BR2_TARGET_UBOOT_NEEDS_OPTEE_TEE=y
+BR2_TARGET_UBOOT_NEEDS_OPTEE_TEE_BIN=y
+BR2_TARGET_UBOOT_FORMAT_CUSTOM=y
+BR2_TARGET_UBOOT_FORMAT_CUSTOM_NAME="flash.bin"
+BR2_TARGET_UBOOT_SPL=y
+
+# Normal-world OP-TEE userland: tee-supplicant (+ init script), xtest,
+# optee_example_* and their TAs in /lib/optee_armtz.
+BR2_PACKAGE_OPTEE_CLIENT=y
+BR2_PACKAGE_OPTEE_TEST=y
+BR2_PACKAGE_OPTEE_EXAMPLES=y
+
+# Remote login.
+BR2_PACKAGE_OPENSSH=y
+BR2_PACKAGE_OPENSSH_SERVER=y
+BR2_PACKAGE_OPENSSH_CLIENT=y
+
+BR2_PACKAGE_HOST_GENIMAGE=y
+BR2_PACKAGE_HOST_UBOOT_TOOLS=y
+BR2_PACKAGE_HOST_UBOOT_TOOLS_FIT_SUPPORT=y
+
+# Try buildroot's source mirror before the upstream download sites.
+BR2_PRIMARY_SITE="https://sources.buildroot.net"

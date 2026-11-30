@@ -1,0 +1,30 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "covert-channel",
+  "ok": true,
+  "wall_seconds": 0.8,
+  "driver_rc": 0,
+  "metrics": {
+    "pmu_available": "1",
+    "refill_cohens_d": "-0.080",
+    "refill_heldout_acc": "52.5",
+    "time_cohens_d": "0.073",
+    "time_heldout_acc": "50.0",
+    "refill_mean0": "7333.256",
+    "refill_mean1": "7345.876",
+    "throughput_bps": "3481.8",
+    "refill_polarity": "1",
+    "time_polarity": "0"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/sweep-blade3-ws/448/covert-channel/blade3-a55/rep-2/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/sweep-blade3-ws/448/covert-channel/blade3-a55/rep-2/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "cache-curve",
+  "ok": true,
+  "wall_seconds": 0.7,
+  "driver_rc": 0,
+  "metrics": {
+    "dense_ratio": "21.78",
+    "dense_hierarchy_visible": "1",
+    "dense_fastest": "0.0813",
+    "dense_slowest": "1.7710",
+    "paged_ratio": "17.39",
+    "paged_hierarchy_visible": "1"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/cache-curve/blade3-a76/rep-4/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/cache-curve/blade3-a76/rep-4/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

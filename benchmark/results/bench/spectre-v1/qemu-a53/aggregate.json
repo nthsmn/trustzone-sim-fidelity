@@ -1,0 +1,60 @@
+{
+  "setup": "qemu-a53",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "spectre-v1",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 11.7,
+  "metrics": {
+    "bytes_recovered": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "evict_mode": {
+      "raw": "flush",
+      "n": 0
+    },
+    "readout_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "recovery_acc": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "t_touched": {
+      "mean": 82.84,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        82.84
+      ]
+    },
+    "t_untouched": {
+      "mean": 130.34,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        130.34
+      ]
+    },
+    "verdict": {
+      "raw": "NO_TRANSIENT_LEAK",
+      "n": 0
+    }
+  }
+}

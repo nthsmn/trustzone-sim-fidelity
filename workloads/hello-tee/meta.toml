@@ -1,0 +1,11 @@
+description = "OP-TEE smoke test: hello-world TA (42 -> 43), then xtest 1001 1004"
+needs_tee = true
+timeout = 3600
+# Patterns extracted from the captured console region as metrics.
+[[metrics]]
+name = "hello_world_ok"
+regex = "TA incremented value to 43"
+[[metrics]]
+name = "xtest_subtests_failed"
+regex = "([0-9]+) subtests of which ([0-9]+) failed"
+group = 2

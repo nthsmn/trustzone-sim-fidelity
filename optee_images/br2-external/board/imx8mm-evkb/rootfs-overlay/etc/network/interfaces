@@ -1,0 +1,15 @@
+# The EVKB has a single FEC (fec1) with an AR8031 PHY, named eth0 because the
+# kernel is booted with net.ifnames=0.
+#
+# "auto", not "allow-hotplug": the interface already exists when the
+# networking init script runs, and "ifup -a" only processes auto stanzas.
+#
+# The pre-up hook waits for link before DHCP. Autonegotiation takes a couple
+# of seconds and udhcpc would otherwise give up before the link is up.
+
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+	pre-up /etc/network/wait-carrier eth0

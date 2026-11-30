@@ -1,0 +1,84 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "cache-curve",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 3.4,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 0.10598,
+      "sd": 0.0007493997598078105,
+      "n": 5,
+      "values": [
+        0.1067,
+        0.1052,
+        0.1062,
+        0.1068,
+        0.105
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 37.08,
+      "sd": 0.2524282076155512,
+      "n": 5,
+      "values": [
+        36.87,
+        37.36,
+        36.94,
+        36.82,
+        37.41
+      ]
+    },
+    "dense_slowest": {
+      "mean": 3.9291400000000003,
+      "sd": 0.004084409382028155,
+      "n": 5,
+      "values": [
+        3.9339,
+        3.9285,
+        3.9235,
+        3.9336,
+        3.9262
+      ]
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 6.164,
+      "sd": 0.06499230723708777,
+      "n": 5,
+      "values": [
+        6.24,
+        6.14,
+        6.24,
+        6.12,
+        6.08
+      ]
+    }
+  }
+}

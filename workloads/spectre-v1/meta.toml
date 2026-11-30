@@ -1,0 +1,46 @@
+description = "Spectre v1 bounds-check bypass (no TEE): the speculation channel. Expected not to leak on QEMU and on in-order cores (gem5 TimingSimpleCPU, Cortex-A53, Cortex-A55), and to leak on out-of-order cores (gem5 O3, Cortex-A76)."
+requires_guest_bin = true
+needs_tee = false
+timeout = 7200
+
+# The gate. A null is only about speculation if the cache readout works.
+# readout_works is measured architecturally: the victim is called in bounds, so
+# the probe line is really loaded, and it must then be detectable.
+[[metrics]]
+name = "readout_works"
+regex = "SP evict_mode=[a-z]+ readout_works=([0-9]+)"
+group = 1
+
+# The mechanism that removed the line. A "thrash" row did not widen the
+# speculation window and is not comparable with a "flush" row.
+[[metrics]]
+name = "evict_mode"
+regex = "SP evict_mode=([a-z]+) readout_works"
+group = 1
+
+[[metrics]]
+name = "bytes_recovered"
+regex = "SP recovered=([0-9]+) of"
+group = 1
+
+[[metrics]]
+name = "recovery_acc"
+regex = "SP recovered=[0-9]+ of [0-9]+  acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_touched"
+regex = "SP t_touched=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_untouched"
+regex = "SP t_touched=[0-9.]+ t_untouched=([0-9.]+)"
+group = 1
+
+# UNANSWERABLE / NO_TRANSIENT_LEAK / LEAK_REPRODUCED. Three outcomes, so that
+# a dead readout is not recorded as a negative.
+[[metrics]]
+name = "verdict"
+regex = "SP verdict=([A-Z_]+)"
+group = 1

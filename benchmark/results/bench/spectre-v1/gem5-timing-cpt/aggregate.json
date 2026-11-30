@@ -1,0 +1,64 @@
+{
+  "setup": "gem5-timing-cpt",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "spectre-v1",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 1150.1,
+  "metrics": {
+    "bytes_recovered": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "evict_mode": {
+      "raw": "flush",
+      "n": 0
+    },
+    "gem5.stats": {
+      "raw": null,
+      "n": 0
+    },
+    "readout_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "recovery_acc": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "t_touched": {
+      "mean": 0.19,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.19
+      ]
+    },
+    "t_untouched": {
+      "mean": 2.09,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2.09
+      ]
+    },
+    "verdict": {
+      "raw": "NO_TRANSIENT_LEAK",
+      "n": 0
+    }
+  }
+}

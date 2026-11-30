@@ -1,0 +1,84 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "tee-timing",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 0.8,
+  "metrics": {
+    "cntfrq_hz": {
+      "mean": 24000000.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        24000000.0,
+        24000000.0,
+        24000000.0,
+        24000000.0,
+        24000000.0
+      ]
+    },
+    "min_work_90": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        64.0,
+        64.0,
+        64.0,
+        64.0,
+        64.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "slope_ticks_per_iter": {
+      "mean": 0.0648592,
+      "sd": 6.711601895225822e-05,
+      "n": 5,
+      "values": [
+        0.064914,
+        0.064777,
+        0.064914,
+        0.064777,
+        0.064914
+      ]
+    },
+    "tee_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tee_time_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

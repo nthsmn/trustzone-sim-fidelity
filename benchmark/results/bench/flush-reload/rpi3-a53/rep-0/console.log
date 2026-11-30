@@ -1,0 +1,14 @@
+ASILOMAR-BEGIN flush-reload
+=== Flush+Reload channel (single-line class) ===
+lines/set=64 bits=200 cntfrq=19200000 Hz pmu_available=1
+calibration: t_miss=232.0 ticks  t_hit=60.8 ticks  flush_works=1
+
+probe time (ticks) by secret bit:
+  bit=0 (victim pulled set0 back -> HIT ): n=108 mean=    63.16 sd=   30.20
+  bit=1 (set0 still flushed      -> MISS): n= 92 mean=   232.92 sd=   17.91
+
+FR flush_works=1 pmu_available=1 lines=64 bits=200 cntfrq=19200000
+FR t_hit=60.78 t_miss=232.00
+FR time_mean0=63.157 time_mean1=232.924 time_d=-6.709 time_acc=99.0
+FR cycle_mean0=4136.4 cycle_mean1=9644.3 cycle_d=-3.684
+ASILOMAR-END flush-reload rc=0

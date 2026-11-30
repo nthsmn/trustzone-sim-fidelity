@@ -1,0 +1,81 @@
+ASILOMAR-BEGIN tee-timing
+
+=== Secure-world TIMING channel (architectural, not cache) ===
+
+cpu=0 cntfrq=62500000 Hz pmu_available=1 trials=20
+
+TEE impl_id=1 impl_caps=1 gen_caps=0xd
+
+shm: id=1 size=4096 at 0xffff8104e000
+
+session opened: 4
+
+secret_len=8
+
+
+
+spin calibration (not secret-dependent):
+
+  iters=      0  invoke=   70749 ticks
+
+  iters=   1000  invoke=   24079 ticks
+
+  iters=   4000  invoke=   22756 ticks
+
+  iters=  16000  invoke=   19674 ticks
+
+  iters=  64000  invoke=   27140 ticks
+
+  iters= 256000  invoke=   57282 ticks
+
+TT slope_ticks_per_iter=-0.052605 spin_empty=70749 spin_max=57282 tee_time_works=0
+
+NOTE: secure-world work does not show up in normal-world time —
+
+      the channel result below is not interpretable.
+
+
+
+channel sweep (paired, order-alternated):
+
+        work     mean_bad    mean_good          d     acc%      delta
+
+          64      18471.0      18701.0      0.079     55.0      230.0
+
+TT work=64 mean_bad=18471.0 mean_good=18701.0 d=0.079 acc=55.0 delta=230.0
+
+         256      17888.2      18654.5      0.305     55.0      766.4
+
+TT work=256 mean_bad=17888.2 mean_good=18654.5 d=0.305 acc=55.0 delta=766.4
+
+        1024      17995.2      19233.1      0.580     70.0     1237.9
+
+TT work=1024 mean_bad=17995.2 mean_good=19233.1 d=0.580 acc=70.0 delta=1237.9
+
+        4096      17930.7      23675.2      1.978    100.0     5744.5
+
+TT work=4096 mean_bad=17930.7 mean_good=23675.2 d=1.978 acc=100.0 delta=5744.5
+
+       16384      19037.9      40105.4      5.624    100.0    21067.5
+
+TT work=16384 mean_bad=19037.9 mean_good=40105.4 d=5.624 acc=100.0 delta=21067.5
+
+       65536      18103.9     104963.8     20.111    100.0    86859.9
+
+TT work=65536 mean_bad=18103.9 mean_good=104963.8 d=20.111 acc=100.0 delta=86859.9
+
+
+
+TT tee_available=1 pmu_available=1 tee_time_works=0 secret_len=8 cntfrq=62500000
+
+TT slope_ticks_per_iter=-0.052605
+
+TT min_work_90=4096
+
+ASILOMAR-END tee-timing rc=0
+
+
+== WORKLOAD OK (ASILOMAR-END tee\-timing rc=0) ==
+sync
+
+# 

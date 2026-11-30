@@ -1,0 +1,7 @@
+# Root logs in over SSH with a password (the OpenSSH default is
+# "prohibit-password"). For use on an isolated network only.
+Port 22
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords no
+Subsystem sftp /usr/libexec/sftp-server

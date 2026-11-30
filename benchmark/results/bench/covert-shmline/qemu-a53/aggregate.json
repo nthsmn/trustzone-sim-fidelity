@@ -1,0 +1,152 @@
+{
+  "setup": "qemu-a53",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "covert-shmline",
+  "repeat": 3,
+  "ok_count": 3,
+  "ok": true,
+  "wall_seconds_mean": 12.9,
+  "metrics": {
+    "ctrl_noinvoke_acc": {
+      "mean": 56.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        56.0,
+        56.0,
+        56.0
+      ]
+    },
+    "ctrl_outside_acc": {
+      "mean": 56.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        56.0,
+        56.0,
+        56.0
+      ]
+    },
+    "ctrl_outside_d": {
+      "mean": -0.019666666666666666,
+      "sd": 0.19480987882776604,
+      "n": 3,
+      "values": [
+        -0.129,
+        -0.184,
+        0.254
+      ]
+    },
+    "l1_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "l1_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        44.0,
+        44.0,
+        44.0
+      ]
+    },
+    "nprobe": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        64.0,
+        64.0,
+        64.0
+      ]
+    },
+    "probe_offset": {
+      "mean": 32768.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        32768.0,
+        32768.0,
+        32768.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        44.0,
+        44.0,
+        44.0
+      ]
+    },
+    "stride": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        64.0,
+        64.0,
+        64.0
+      ]
+    },
+    "t_touched": {
+      "mean": 69.506,
+      "sd": 3.24928494697936,
+      "n": 3,
+      "values": [
+        71.839,
+        64.911,
+        71.768
+      ]
+    },
+    "t_untouched": {
+      "mean": 70.11,
+      "sd": 2.792578139760221,
+      "n": 3,
+      "values": [
+        69.557,
+        67.0,
+        73.773
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -0.371,
+      "sd": 0.48215972457267725,
+      "n": 3,
+      "values": [
+        0.038,
+        -1.048,
+        -0.103
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 72.0,
+      "sd": 9.201449161228174,
+      "n": 3,
+      "values": [
+        79.0,
+        78.0,
+        59.0
+      ]
+    }
+  }
+}

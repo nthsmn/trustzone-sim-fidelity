@@ -1,0 +1,79 @@
+ASILOMAR-BEGIN cache-curve
+
+=== Memory-hierarchy visibility curve (pointer chase) ===
+
+cpu=0 timerfreq=1000000000 Hz range=4..4096 KiB
+
+
+
+-- geometry: dense (stride 64 B)
+
+      WS(KiB)      lines   ticks/access
+
+            4         64         4.0782
+
+            8        128         4.0391
+
+           16        256         4.0196
+
+           32        512         4.0098
+
+           64       1024        74.1487
+
+          128       2048         4.0025
+
+          256       4096         4.0013
+
+          512       8192        33.3417
+
+         1024      16384         4.0003
+
+         2048      32768         4.0002
+
+         4096      65536        22.2200
+
+CC geom=dense first=4.0782 last=22.2200 ratio=5.45 hierarchy_visible=1
+
+
+
+-- geometry: paged (stride 4096 B)
+
+      WS(KiB)      lines   ticks/access
+
+            4         64         4.0782
+
+            8        128         4.0391
+
+           16        256         4.0196
+
+           32        512         4.0098
+
+           64       1024         4.0049
+
+          128       2048         4.0025
+
+          256       4096         4.0013
+
+          512       8192         4.0006
+
+         1024      16384         4.0003
+
+         2048      32768         9.7681
+
+         4096      65536         4.0001
+
+CC geom=paged first=4.0782 last=4.0001 ratio=0.98 hierarchy_visible=0
+
+NOTE: the working set grew 1024x with no material change in per-access cost —
+
+      this guest cannot observe the memory hierarchy, so NO cache-occupancy
+
+      side channel can exist here, independently of any attack design.
+
+ASILOMAR-END cache-curve rc=0
+
+
+== WORKLOAD OK (ASILOMAR-END cache\-curve rc=0) ==
+sync
+
+# 

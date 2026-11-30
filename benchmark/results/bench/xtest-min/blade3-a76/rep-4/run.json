@@ -1,0 +1,31 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "xtest-min",
+  "ok": true,
+  "wall_seconds": 4.9,
+  "driver_rc": 0,
+  "metrics": {
+    "xtest_subtests": "583",
+    "xtest_failed": "0",
+    "pmu_available": "1",
+    "pmu_cycles": "19470902",
+    "pmu_instructions": "16618884",
+    "pmu_l1d_refill": "185098",
+    "pmu_l1i_refill": "936516",
+    "pmu_l2d_refill": "183810",
+    "pmu_br_mis_pred": "141431",
+    "pmu_l1d_tlb_refill": "106684",
+    "pmu_l1i_tlb_refill": "25605"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/xtest-min/blade3-a76/rep-4/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/xtest-min/blade3-a76/rep-4/run.effective.sh",
+    "cpu_khz": 1008000,
+    "cpu_governor": "schedutil"
+  }
+}

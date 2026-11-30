@@ -1,0 +1,24 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "cache-curve",
+  "ok": true,
+  "wall_seconds": 0.9,
+  "driver_rc": 0,
+  "metrics": {
+    "dense_ratio": "72.65",
+    "dense_hierarchy_visible": "1",
+    "dense_fastest": "0.0159",
+    "dense_slowest": "1.1588",
+    "paged_ratio": "10.47",
+    "paged_hierarchy_visible": "1"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/cache-curve/imx8mm-a53/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/cache-curve/imx8mm-a53/run.effective.sh"
+  }
+}

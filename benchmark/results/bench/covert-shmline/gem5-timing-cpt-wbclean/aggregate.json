@@ -1,0 +1,244 @@
+{
+  "setup": "gem5-timing-cpt-wbclean",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "covert-shmline",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 590.6,
+  "metrics": {
+    "ctrl_noinvoke_acc": {
+      "mean": 57.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        57.0
+      ]
+    },
+    "ctrl_outside_acc": {
+      "mean": 57.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        57.0
+      ]
+    },
+    "ctrl_outside_d": {
+      "mean": -0.203,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.203
+      ]
+    },
+    "gem5.blocks": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "gem5.br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "gem5.cores_active": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4.0
+      ]
+    },
+    "gem5.cycles": {
+      "mean": 5642944996.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        5642944996.0
+      ]
+    },
+    "gem5.hostSeconds": {
+      "mean": 585.08,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        585.08
+      ]
+    },
+    "gem5.instructions": {
+      "mean": 365909532.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        365909532.0
+      ]
+    },
+    "gem5.l1d_refill": {
+      "mean": 21163503.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21163503.0
+      ]
+    },
+    "gem5.l1d_tlb_refill": {
+      "mean": 147495.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        147495.0
+      ]
+    },
+    "gem5.l1i_refill": {
+      "mean": 769957.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        769957.0
+      ]
+    },
+    "gem5.l1i_tlb_refill": {
+      "mean": 108010.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        108010.0
+      ]
+    },
+    "gem5.l2_accesses": {
+      "mean": 21897145.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21897145.0
+      ]
+    },
+    "gem5.l2d_refill": {
+      "mean": 21179463.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21179463.0
+      ]
+    },
+    "gem5.simInsts": {
+      "mean": 365909365.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        365909365.0
+      ]
+    },
+    "gem5.simSeconds": {
+      "mean": 1.410736,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.410736
+      ]
+    },
+    "gem5.simTicks": {
+      "mean": 1410736249000.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1410736249000.0
+      ]
+    },
+    "gem5.stats": {
+      "raw": "ok",
+      "n": 0
+    },
+    "l1_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "l1_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        44.0
+      ]
+    },
+    "nprobe": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "probe_offset": {
+      "mean": 32768.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        32768.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        44.0
+      ]
+    },
+    "stride": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "t_touched": {
+      "mean": 6.062,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        6.062
+      ]
+    },
+    "t_untouched": {
+      "mean": 104.534,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        104.534
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -1.773,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -1.773
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 100.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        100.0
+      ]
+    }
+  }
+}

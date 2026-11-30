@@ -1,0 +1,70 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "spectre-v1",
+  "repeat": 3,
+  "ok_count": 3,
+  "ok": true,
+  "wall_seconds_mean": 2.6,
+  "metrics": {
+    "bytes_recovered": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "evict_mode": {
+      "raw": "flush",
+      "n": 0
+    },
+    "readout_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "recovery_acc": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "t_touched": {
+      "mean": 1.03,
+      "sd": 0.024494897427831803,
+      "n": 3,
+      "values": [
+        1.03,
+        1.06,
+        1.0
+      ]
+    },
+    "t_untouched": {
+      "mean": 4.166666666666667,
+      "sd": 0.17249798710580821,
+      "n": 3,
+      "values": [
+        4.06,
+        4.03,
+        4.41
+      ]
+    },
+    "verdict": {
+      "raw": "NO_TRANSIENT_LEAK",
+      "n": 0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+description = "gem5 occupancy oracle: runs the Prime+Count receiver with the bit pinned to 0 and then with no invoke, dumping gem5's own cache statistics after each, to check out of band that the TA's footprint evicts L2 lines. gem5 only."
+requires_guest_bin = true   # execs a receiver staged into the guest rootfs
+needs_tee = true
+# The oracle reads gem5's own statistics (m5 --inst dumpstats), so run.sh
+# exits with rc=1 where /usr/bin/m5 is absent.
+engines = ["gem5"]
+timeout = 14400
+
+# The receiver prints "COVERT key=value" summary lines. pmu_available=0 means
+# the platform has no cache-refill PMU (functional model), so only the timing
+# statistic is available.
+[[metrics]]
+name = "pmu_available"
+regex = "COVERT pmu_available=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "refill_cohens_d"
+regex = "refill_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "refill_heldout_acc"
+regex = "refill_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_cohens_d"
+regex = "time_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "time_acc=([0-9.]+)"
+group = 1

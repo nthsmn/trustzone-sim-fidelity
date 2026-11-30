@@ -1,0 +1,84 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "cache-curve",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 0.7,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 0.0395,
+      "sd": 0.005881156348882419,
+      "n": 5,
+      "values": [
+        0.0501,
+        0.034,
+        0.0397,
+        0.0397,
+        0.034
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 43.436,
+      "sd": 5.972130608082849,
+      "n": 5,
+      "values": [
+        33.3,
+        50.0,
+        41.93,
+        43.03,
+        48.92
+      ]
+    },
+    "dense_slowest": {
+      "mean": 1.6796,
+      "sd": 0.019024931011701465,
+      "n": 5,
+      "values": [
+        1.6684,
+        1.6983,
+        1.6632,
+        1.7067,
+        1.6614
+      ]
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 7.154000000000001,
+      "sd": 0.07863841300535003,
+      "n": 5,
+      "values": [
+        7.1,
+        7.03,
+        7.2,
+        7.19,
+        7.25
+      ]
+    }
+  }
+}

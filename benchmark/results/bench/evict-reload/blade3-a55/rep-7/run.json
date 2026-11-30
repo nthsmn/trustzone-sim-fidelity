@@ -1,0 +1,28 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "evict-reload",
+  "ok": true,
+  "wall_seconds": 0.2,
+  "driver_rc": 0,
+  "metrics": {
+    "evict_works": "0",
+    "pmu_available": "1",
+    "stride": "4096",
+    "thrash_kib": "2048",
+    "t_hit": "36.31",
+    "t_miss": "37.84",
+    "cal_cyc_per_line": "6.84",
+    "time_cohens_d": "-1.286",
+    "time_heldout_acc": "83.0",
+    "cycle_cohens_d": "-0.443"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/evict-reload/blade3-a55/rep-7/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/evict-reload/blade3-a55/rep-7/run.effective.sh"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "covert-set",
+  "ok": true,
+  "wall_seconds": 0.9,
+  "driver_rc": 0,
+  "metrics": {
+    "pmu_available": null,
+    "refill_cohens_d": null,
+    "refill_heldout_acc": null,
+    "time_cohens_d": null,
+    "time_heldout_acc": null,
+    "follow_delta": "0.668",
+    "follow_z": "1.944",
+    "global_sd": "2.203"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/covert-set/blade3-a55/rep-2/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/covert-set/blade3-a55/rep-2/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

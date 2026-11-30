@@ -1,0 +1,84 @@
+{
+  "setup": "qemu-icount",
+  "engine": "qemu",
+  "fidelity": "functional + virtual-time determinism",
+  "workload": "flush-reload",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 18.5,
+  "metrics": {
+    "cycle_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "flush_works": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "t_hit": {
+      "mean": 453.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        453.0
+      ]
+    },
+    "t_miss": {
+      "mean": 453.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        453.0
+      ]
+    },
+    "time_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 56.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        56.0
+      ]
+    },
+    "time_mean0": {
+      "mean": 454.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        454.0
+      ]
+    },
+    "time_mean1": {
+      "mean": 454.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        454.0
+      ]
+    }
+  }
+}

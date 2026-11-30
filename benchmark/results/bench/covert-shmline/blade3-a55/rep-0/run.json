@@ -1,0 +1,32 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "covert-shmline",
+  "ok": true,
+  "wall_seconds": 1.1,
+  "driver_rc": 0,
+  "metrics": {
+    "time_cohens_d": "-4.641",
+    "time_heldout_acc": "100.0",
+    "t_touched": "8.688",
+    "t_untouched": "22.909",
+    "l1_cohens_d": "0.000",
+    "l1_heldout_acc": "44.0",
+    "refill_cohens_d": "0.000",
+    "refill_heldout_acc": "44.0",
+    "ctrl_outside_acc": "54.0",
+    "ctrl_outside_d": "0.087",
+    "ctrl_noinvoke_acc": "58.0",
+    "probe_offset": "32768",
+    "nprobe": "64",
+    "stride": "64"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/covert-shmline/blade3-a55/rep-0/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/covert-shmline/blade3-a55/rep-0/run.effective.sh"
+  }
+}

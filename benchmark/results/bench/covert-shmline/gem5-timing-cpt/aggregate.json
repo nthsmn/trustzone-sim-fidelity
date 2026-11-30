@@ -1,0 +1,244 @@
+{
+  "setup": "gem5-timing-cpt",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "covert-shmline",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 360.5,
+  "metrics": {
+    "ctrl_noinvoke_acc": {
+      "mean": 61.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        61.0
+      ]
+    },
+    "ctrl_outside_acc": {
+      "mean": 48.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        48.0
+      ]
+    },
+    "ctrl_outside_d": {
+      "mean": -0.244,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.244
+      ]
+    },
+    "gem5.blocks": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "gem5.br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "gem5.cores_active": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4.0
+      ]
+    },
+    "gem5.cycles": {
+      "mean": 4559623302.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4559623302.0
+      ]
+    },
+    "gem5.hostSeconds": {
+      "mean": 355.14,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        355.14
+      ]
+    },
+    "gem5.instructions": {
+      "mean": 359422925.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        359422925.0
+      ]
+    },
+    "gem5.l1d_refill": {
+      "mean": 21136927.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21136927.0
+      ]
+    },
+    "gem5.l1d_tlb_refill": {
+      "mean": 141700.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        141700.0
+      ]
+    },
+    "gem5.l1i_refill": {
+      "mean": 722346.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        722346.0
+      ]
+    },
+    "gem5.l1i_tlb_refill": {
+      "mean": 101660.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        101660.0
+      ]
+    },
+    "gem5.l2_accesses": {
+      "mean": 21823825.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21823825.0
+      ]
+    },
+    "gem5.l2d_refill": {
+      "mean": 12445542.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        12445542.0
+      ]
+    },
+    "gem5.simInsts": {
+      "mean": 359422764.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        359422764.0
+      ]
+    },
+    "gem5.simSeconds": {
+      "mean": 1.139906,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.139906
+      ]
+    },
+    "gem5.simTicks": {
+      "mean": 1139905825500.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1139905825500.0
+      ]
+    },
+    "gem5.stats": {
+      "raw": "ok",
+      "n": 0
+    },
+    "l1_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "l1_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        44.0
+      ]
+    },
+    "nprobe": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "probe_offset": {
+      "mean": 32768.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        32768.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 44.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        44.0
+      ]
+    },
+    "stride": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "t_touched": {
+      "mean": 22.643,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        22.643
+      ]
+    },
+    "t_untouched": {
+      "mean": 28.943,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        28.943
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -2.811,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -2.811
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 95.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        95.0
+      ]
+    }
+  }
+}

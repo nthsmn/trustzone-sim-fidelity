@@ -1,0 +1,68 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "covert-set",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 0.9,
+  "metrics": {
+    "follow_delta": {
+      "mean": 0.5984,
+      "sd": 0.17020998795605388,
+      "n": 5,
+      "values": [
+        0.414,
+        0.667,
+        0.81,
+        0.382,
+        0.719
+      ]
+    },
+    "follow_z": {
+      "mean": 3.1922,
+      "sd": 0.5910273766924845,
+      "n": 5,
+      "values": [
+        2.336,
+        2.871,
+        4.069,
+        3.123,
+        3.562
+      ]
+    },
+    "global_sd": {
+      "mean": 0.45120000000000005,
+      "sd": 0.014288456879593396,
+      "n": 5,
+      "values": [
+        0.461,
+        0.474,
+        0.435,
+        0.441,
+        0.445
+      ]
+    },
+    "pmu_available": {
+      "raw": null,
+      "n": 0
+    },
+    "refill_cohens_d": {
+      "raw": null,
+      "n": 0
+    },
+    "refill_heldout_acc": {
+      "raw": null,
+      "n": 0
+    },
+    "time_cohens_d": {
+      "raw": null,
+      "n": 0
+    },
+    "time_heldout_acc": {
+      "raw": null,
+      "n": 0
+    }
+  }
+}

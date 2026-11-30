@@ -1,0 +1,36 @@
+description = "Memory-hierarchy visibility curve (no TEE): a serialized pointer-chase sweep from inside L1 to past the last-level cache, in a dense (64 B) and a paged (4 KiB) layout. Steps in the cost per access mean the guest can observe the hierarchy; a flat curve means no cache-occupancy channel can exist on the platform."
+requires_guest_bin = true
+needs_tee = false
+timeout = 7200
+
+# The gate. ratio = slowest working set / fastest; below 2.0 the guest sees no
+# hierarchy and no cache-channel result on that platform can be interpreted.
+[[metrics]]
+name = "dense_ratio"
+regex = "CC geom=dense first=[0-9.]+ last=[0-9.]+ ratio=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "dense_hierarchy_visible"
+regex = "CC geom=dense .*hierarchy_visible=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "dense_fastest"
+regex = "CC geom=dense first=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "dense_slowest"
+regex = "CC geom=dense first=[0-9.]+ last=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "paged_ratio"
+regex = "CC geom=paged first=[0-9.]+ last=[0-9.]+ ratio=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "paged_hierarchy_visible"
+regex = "CC geom=paged .*hierarchy_visible=([0-9]+)"
+group = 1

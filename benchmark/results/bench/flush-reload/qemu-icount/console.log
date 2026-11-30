@@ -1,0 +1,37 @@
+ASILOMAR-BEGIN flush-reload
+
+=== Flush+Reload channel (single-line class) ===
+
+lines/set=64 bits=200 cntfrq=1000000000 Hz pmu_available=1
+
+calibration: t_miss=453.0 ticks  t_hit=453.0 ticks  flush_works=0
+
+NOTE: flushed and resident probes are indistinguishable — this
+
+      platform does not model the cache effect being measured.
+
+
+
+probe time (ticks) by secret bit:
+
+  bit=0 (victim pulled set0 back -> HIT ): n=108 mean=   454.00 sd=    0.00
+
+  bit=1 (set0 still flushed      -> MISS): n= 92 mean=   454.00 sd=    0.00
+
+
+
+FR flush_works=0 pmu_available=1 lines=64 bits=200 cntfrq=1000000000
+
+FR t_hit=453.00 t_miss=453.00
+
+FR time_mean0=454.000 time_mean1=454.000 time_d=0.000 time_acc=56.0
+
+FR cycle_mean0=1484.0 cycle_mean1=1484.0 cycle_d=0.000
+
+ASILOMAR-END flush-reload rc=0
+== WORKLOAD OK (ASILOMAR-END flush\-reload rc=0) ==
+
+
+sync
+
+# 

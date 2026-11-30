@@ -1,0 +1,492 @@
+# =============================================================================
+# Setup registry of the benchmark harness (benchmark/bench.py)
+#
+# Each [setups.<id>] entry is one platform configuration a workload can run on.
+# The guest software and the workload scripts are the same on every setup; see
+# docs/platforms.md for the configurations and docs/reproducing.md to build them.
+#
+# Read by the harness:
+#   engine        "qemu" | "gem5" | "hardware" (a board reached over SSH)
+#   summary       one-line description, printed by `bench.py list`
+#   fidelity      "functional" | "timing-approx" | "silicon"; orders the tables
+#   status        "ready", or anything else to exclude the setup from runs
+#   timeout       seconds; replaces the workload's own timeout
+#   guest_env     variables exported to the workload script (--guest-env overrides)
+#   qemu_bin, qemu_extra_args   QEMU binary, and arguments appended to OP-TEE's
+#   gem5_bin      gem5 binary (repo-relative); all setups use the patched build
+#   gem5_cpu      "timing" (in-order TimingSimpleCPU) | "o3" (out-of-order)
+#   gem5_restore  restore a checkpoint and deliver the workload by m5 readfile
+#   cache_profile cache configuration of cpt_switch_fs.py; selects the checkpoint
+#   gem5_cpt, gem5_initrd   pin a checkpoint and the rootfs it was taken with.
+#                 A checkpoint only restores under its own configuration.
+#   with_pmu      guest PMU node; needs a checkpoint taken with GEM5_WITH_PMU=1
+#   o3_pmu        PMU on the O3 cores too (else their counters carry no data)
+#   l1d_writeback_clean   true/false forces the L1D clean-writeback parameter;
+#                 omitted keeps the profile's value. false also acknowledges the
+#                 exclusive-L2 pairing that the gem5 configuration otherwise refuses.
+#   ssh_host, ssh_user, ssh_dir, ssh_pass_var   board access; the password is
+#                 read from the variable named by ssh_pass_var (boards.env)
+#   ground_truth, fidelity_reference   select the board behind the "vs_rpi" and
+#                 "vs_imx" delta columns of `bench.py table`. The paper does not
+#                 use one reference board: it compares against the band of all.
+# Documentation only: uarch (modelled microarchitecture), sec_ns (secure/normal
+# world split), optee_stack (the OP-TEE build the setup boots).
+# =============================================================================
+
+# ---- QEMU: functional emulation (TCG), no cache or timing model --------------
+
+[setups.qemu-func]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG, plain functional emulation (-cpu max)"
+fidelity      = "functional"
+uarch         = "none"
+sec_ns        = "yes (EL3 and the secure/normal split are emulated architecturally)"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = ""
+
+[setups.qemu-icount]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG with -icount: deterministic virtual time"
+fidelity      = "functional + virtual-time determinism"
+uarch         = "none; guest time is driven by the instruction count"
+sec_ns        = "yes"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = "-icount shift=0,sleep=off"
+
+# OP-TEE's default QEMU arguments use -cpu max; QEMU keeps the last -cpu given,
+# so appending one selects the Cortex-A53 feature set.
+[setups.qemu-a53]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG with -cpu cortex-a53"
+fidelity      = "functional"
+uarch         = "none; A53 architectural feature set only"
+sec_ns        = "yes (EL3 and the secure/normal split are emulated architecturally)"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = "-cpu cortex-a53"
+
+# Host-artifact controls for the shared-line workload (covert-shmline). QEMU
+# models no cache, but guest memory is host memory, so host cache state reaches
+# guest timing when guest time follows the host clock. Against qemu-a53:
+#   qemu-a53-icount      virtual time, which host cache state cannot reach
+#   qemu-a53-hostthrash  same QEMU arguments, host cache thrashed during the run
+#   qemu-a53-hostspin    same QEMU arguments, host cores loaded without memory
+#                        traffic (contention control)
+# The host load is applied by hand with benchmark/tools/hostload.c; the last
+# two are separate setups only so that their rows get their own directories.
+
+[setups.qemu-a53-icount]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG with -cpu cortex-a53 and -icount (host-artifact control: virtual time)"
+fidelity      = "functional + virtual-time determinism"
+uarch         = "none; A53 architectural feature set; guest time is driven by the instruction count"
+sec_ns        = "yes"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = "-cpu cortex-a53 -icount shift=0,sleep=off"
+
+[setups.qemu-a53-hostthrash]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG with -cpu cortex-a53, run while a host process thrashes the host cache (host-artifact control)"
+fidelity      = "functional"
+uarch         = "none; same QEMU arguments as qemu-a53; host last-level cache polluted during the run"
+sec_ns        = "yes (EL3 and the secure/normal split are emulated architecturally)"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = "-cpu cortex-a53"
+
+[setups.qemu-a53-hostspin]
+engine        = "qemu"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "QEMU TCG with -cpu cortex-a53, run while a host process spins the host cores (contention control)"
+fidelity      = "functional"
+uarch         = "none; same QEMU arguments as qemu-a53; host cores loaded during the run, no memory traffic"
+sec_ns        = "yes (EL3 and the secure/normal split are emulated architecturally)"
+status        = "ready"
+qemu_bin       = "sim_env/build/qemu/install/bin/qemu-system-aarch64"
+qemu_extra_args = "-cpu cortex-a53"
+
+# ---- gem5, in-order (TimingSimpleCPU with caches) ------------------------------
+#
+# Every gem5 setup restores a checkpoint taken after boot
+# (sim_env/scripts/make-gem5-checkpoint.sh) and receives the workload through
+# `m5 readfile`, so one checkpoint serves every workload.
+#
+# timeout: gem5 runs thousands of times slower than the guest it simulates, so
+# any convenient limit cuts runs that are progressing. 30 days stands for "no
+# limit"; the output-size cap (BENCH_MAX_RUN_GB) still applies.
+#
+# "default" and "clean-WB": gem5's Arm example configuration pairs a
+# mostly-exclusive L2 with an L1D that drops its clean victims
+# (writeback_clean=False), so a read-only footprint never reaches the L2. The
+# "default" setups keep that pairing (l1d_writeback_clean = false); the
+# "clean-WB" setups write clean victims back.
+#
+# The setups in this first group restore a checkpoint without a guest PMU node
+# (cpt-latest), except the A53 pair. Without the node the refill metrics read 0
+# with zero variance: a dead instrument, not a null result. Rows that need the
+# PMU or the timing TA use the -pmu2 setups further down.
+
+# Paper name: Stock·default.
+[setups.gem5-timing-cpt]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, stock caches (1 MiB LRU mostly_excl L2), gem5's default writeback"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl, L1D writeback_clean=False as in gem5's Arm example configuration)"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin     = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu     = "timing"
+gem5_restore = true
+l1d_writeback_clean = false
+cache_profile = "default"
+guest_env    = { COVERT_KIB = "960" }   # L2 size (1 MiB) minus 64 KiB
+
+# Paper name: Stock·clean-WB. Same checkpoint and caches as gem5-timing-cpt;
+# writeback_clean is a parameter, not part of the checkpointed object graph.
+[setups.gem5-timing-cpt-wbclean]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, stock caches (1 MiB LRU mostly_excl L2), L1D writeback_clean=True"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "timing"
+gem5_restore  = true
+cache_profile = "default"
+l1d_writeback_clean = true
+guest_env     = { COVERT_KIB = "960" }
+
+# Paper name: A53·default. The A53 cache profile with gem5's default writeback;
+# identical to gem5-timing-cpt-a53 otherwise.
+[setups.gem5-timing-cpt-a53-legacy]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, A53-matched caches, gem5's default writeback (clean L1D victims dropped)"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + A53 caches (L1D 32KiB/4w, L2 512KiB/16w, random replacement, mostly_excl) with L1D writeback_clean=False"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "timing"
+gem5_restore  = true
+cache_profile = "a53"
+l1d_writeback_clean = false
+with_pmu      = true
+# 192 KiB is the working set this row was measured at (marked w in Table IV);
+# the sweep of Fig. 3 covers the full range for both A53 configurations.
+guest_env     = { COVERT_KIB = "192", XTEST_PMU_EVENTS = "0x11,0x08,0x03,0x01,0x17,0x05,0x02" }
+
+# Paper name: A53·clean-WB. Caches matched to the Cortex-A53 (L2 512 KiB/16-way,
+# random replacement; L1D 32 KiB/4-way), with its own checkpoint
+# (GEM5_CACHE_PROFILE=a53); the profile writes clean victims back.
+# COVERT_KIB is the Raspberry Pi 3 working set, so that simulator and board are
+# measured at the same point.
+# XTEST_PMU_EVENTS: gem5's PMU advertises more programmable counters than it
+# implements, and pmustat's default event set faults the guest when it programs
+# the seventh. These events fit the cycle counter and the six implemented ones.
+[setups.gem5-timing-cpt-a53]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, A53-matched caches (512 KiB random-replacement L2), clean writeback"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + A53 caches (L1D 32KiB/4w, L2 512KiB/16w, random replacement, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin     = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu     = "timing"
+gem5_restore = true
+cache_profile = "a53"
+with_pmu     = true
+guest_env    = { COVERT_KIB = "448", XTEST_PMU_EVENTS = "0x11,0x08,0x03,0x01,0x17,0x05,0x02" }
+
+# The -pmu2 setups are the configurations above restored from a second
+# checkpoint (GEM5_CPT_TAG=pmu2) that carries the guest PMU node and every
+# workload binary, including the timing TA. They produce the rows that need the
+# PMU (covert-channel refills, covert-set) or tee-timing. The first checkpoints
+# are kept so that the rows measured on them stay reproducible.
+
+# Stock·default on the pmu2 checkpoint.
+[setups.gem5-timing-cpt-pmu2]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, stock caches, gem5's default writeback; pmu2 checkpoint (guest PMU, all workload binaries)"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl, L1D writeback_clean=False as in gem5's Arm example configuration)"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "timing"
+gem5_restore  = true
+l1d_writeback_clean = false
+with_pmu      = true
+cache_profile = "default"
+gem5_cpt      = "cpt-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "960" }
+
+# Stock·clean-WB on the pmu2 checkpoint.
+[setups.gem5-timing-cpt-pmu2-wbclean]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, stock caches, L1D writeback_clean=True; pmu2 checkpoint (guest PMU, all workload binaries)"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "timing"
+gem5_restore  = true
+l1d_writeback_clean = true
+with_pmu      = true
+cache_profile = "default"
+gem5_cpt      = "cpt-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "960" }
+
+# A53·clean-WB on the pmu2 checkpoint.
+[setups.gem5-timing-cpt-a53-pmu2]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 TimingSimpleCPU, A53-matched caches, clean writeback; pmu2 checkpoint (guest PMU, all workload binaries)"
+fidelity      = "timing-approx"
+uarch         = "in-order CPU + A53 caches (L1D 32KiB/4w, L2 512KiB/16w, random replacement, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "timing"
+gem5_restore  = true
+with_pmu      = true
+cache_profile = "a53"
+gem5_cpt      = "cpt-a53-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "448" }
+
+# ---- gem5, out-of-order (O3CPU) ------------------------------------------------
+#
+# The same checkpoints, with execution switched to the O3 cores after the
+# restore (--switch-o3). The O3 cores take over the caches of the boot cores.
+
+# Paper name: O3·Stock·default.
+[setups.gem5-o3-cpt]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, stock caches (1 MiB LRU mostly_excl L2), gem5's default writeback"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU (transient execution) + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl, L1D writeback_clean=False as in gem5's Arm example configuration)"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin     = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu     = "o3"
+gem5_restore = true
+l1d_writeback_clean = false
+
+# Paper name: O3·Stock·clean-WB.
+[setups.gem5-o3-cpt-wbclean]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, stock caches (1 MiB LRU mostly_excl L2), L1D writeback_clean=True"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU (transient execution) + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "o3"
+gem5_restore  = true
+cache_profile = "default"
+l1d_writeback_clean = true
+
+# O3·Stock·default on the pmu2 checkpoint.
+[setups.gem5-o3-cpt-pmu2]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, stock caches, gem5's default writeback; pmu2 checkpoint (guest PMU, all workload binaries)"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl, L1D writeback_clean=False as in gem5's Arm example configuration)"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "o3"
+gem5_restore  = true
+l1d_writeback_clean = false
+with_pmu      = true
+o3_pmu        = true
+cache_profile = "default"
+gem5_cpt      = "cpt-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "960" }
+
+# O3·Stock·clean-WB on the pmu2 checkpoint.
+[setups.gem5-o3-cpt-pmu2-wbclean]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, stock caches, L1D writeback_clean=True; pmu2 checkpoint (guest PMU, all workload binaries)"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU + caches (L1D 32KiB/2w, L2 1MiB/16w, LRU, mostly_excl) with L1D writeback_clean=True"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "o3"
+gem5_restore  = true
+l1d_writeback_clean = true
+with_pmu      = true
+o3_pmu        = true
+cache_profile = "default"
+gem5_cpt      = "cpt-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "960" }
+
+# A76 cache profiles on gem5's generic O3 core: L1I/L1D 64 KiB/4-way, L2
+# 512 KiB/8-way mostly_incl, shared L3 3 MiB/12-way mostly_excl. Pipeline,
+# latencies and the 4 GHz clock stay at the values of the other O3 setups, so
+# the pair differs from O3·Stock in the caches alone. Here the exclusive level
+# is the L3, and the two setups differ in whether the L2 writes its clean
+# victims back to it. Both restore the same checkpoint, with the guest PMU and
+# all workload binaries.
+# COVERT_KIB is the L2 size minus 64 KiB. SP_EVICT and SP_TRIES are the values
+# of blade3-a76. XTEST_PMU_EVENTS: see gem5-timing-cpt-a53.
+
+# Paper name: O3·A76·default. In this profile l1d_writeback_clean = false only
+# acknowledges the default pairing (L2 writeback_clean=False), which the profile
+# name selects; the L1D parameter itself is fixed by the profile.
+[setups.gem5-o3-cpt-a76]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, A76-matched caches with a 3 MiB mostly_excl L3, L2 writeback_clean=False (gem5's default), guest PMU"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU at 4 GHz (gem5 generic O3, not calibrated) + A76 caches: L1 64KiB/4w, L2 512KiB/8w mostly_incl (L2 writeback_clean=False), L3 3MiB/12w mostly_excl"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "o3"
+gem5_restore  = true
+with_pmu      = true
+o3_pmu        = true
+cache_profile = "a76-l3-default"
+l1d_writeback_clean = false
+gem5_cpt      = "cpt-a76-l3-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "448", SP_EVICT = "flush", SP_TRIES = "2000", XTEST_PMU_EVENTS = "0x11,0x08,0x03,0x01,0x17,0x05,0x02" }
+
+# Paper name: O3·A76·clean-WB.
+[setups.gem5-o3-cpt-a76-wbclean]
+timeout       = 2592000
+engine        = "gem5"
+optee_stack   = "OP-TEE 4.10, sim_env/src/optee (qemu_v8 manifest)"
+summary       = "gem5 O3CPU, A76-matched caches with a 3 MiB mostly_excl L3, L2 writeback_clean=True, guest PMU"
+fidelity      = "timing-approx"
+uarch         = "out-of-order CPU at 4 GHz (gem5 generic O3, not calibrated) + A76 caches: L1 64KiB/4w, L2 512KiB/8w mostly_incl (L2 writeback_clean=True), L3 3MiB/12w mostly_excl"
+sec_ns        = "yes"
+status        = "ready"
+gem5_bin      = "sim_env/build/gem5-builds/pmufix/gem5.opt"
+gem5_cpu      = "o3"
+gem5_restore  = true
+with_pmu      = true
+o3_pmu        = true
+cache_profile = "a76-l3"
+gem5_cpt      = "cpt-a76-l3-latest-pmu2"
+gem5_initrd   = "rootfs-cpt-pmu2.cpio"
+guest_env     = { COVERT_KIB = "448", SP_EVICT = "flush", SP_TRIES = "2000", XTEST_PMU_EVENTS = "0x11,0x08,0x03,0x01,0x17,0x05,0x02" }
+
+# ---- Silicon: boards reached over SSH -------------------------------------------
+#
+# The harness copies the workload binaries and trusted applications from
+# sim_env/build/covert/ to the board, then pipes the workload script to `sh -s`.
+# Board setups run from the host, not from the dev container.
+#
+# Addresses and credentials: the Raspberry Pi 3 uses the PI_* keys of
+# benchmark/boards.env (template: boards.env.example). The other boards set
+# ssh_host here; the addresses below are placeholders, set your board's address.
+# Passwords stay in boards.env, under the key named by ssh_pass_var.
+
+# No TZASC on this SoC, and its normal-world PMU also counts secure-world
+# execution. The board runs at the 600 MHz operating point of its default
+# governor.
+[setups.rpi3-a53]
+optee_stack   = "OP-TEE 4.10 on Linux 6.7.0-rc6-v8; a separate build, unrelated to the simulated guest"
+engine        = "hardware"
+ground_truth  = true
+summary       = "Raspberry Pi 3 Model B: Cortex-A53 + OP-TEE"
+fidelity      = "silicon"
+uarch         = "Cortex-A53: in-order, L1D 32 KiB/4w, shared L2 512 KiB/16w (random replacement), PMU"
+sec_ns        = "partial: TrustZone and OP-TEE run, but there is no TZASC and the normal-world PMU counts secure-world cycles"
+status        = "ready"
+guest_env     = { COVERT_KIB = "448", COVERT_BITS = "400" }
+
+# Same core and L2 organisation as the Raspberry Pi 3 on another SoC; its
+# OP-TEE build is of the same lineage as the simulated guest. The Cortex-M4 of
+# the SoC is held in reset in this image.
+# XTEST_ARGS excludes regression_1013 (concurrent TAs), which resets this board
+# intermittently, with or without a PMU meter running.
+[setups.imx8mm-a53]
+optee_stack   = "OP-TEE 4.9, optee_images buildroot image"
+engine        = "hardware"
+fidelity_reference = true
+summary       = "NXP i.MX 8M Mini EVKB: Cortex-A53 + OP-TEE 4.9"
+fidelity      = "silicon"
+uarch         = "Cortex-A53: in-order, L1D 32 KiB/4w, shared L2 512 KiB/16w (512 sets), no L3"
+sec_ns        = "yes (TrustZone and OP-TEE on the SoC)"
+status        = "ready"
+ssh_host      = "192.0.2.12"    # placeholder: set the board's address
+ssh_user      = "root"
+ssh_dir       = "/root/asilomar"
+ssh_pass_var  = "IMX8MM_PASS"
+guest_env     = { COVERT_KIB = "448", COVERT_BITS = "400", XTEST_ARGS = "-x regression_1013" }
+
+# The A55 L2 is private and small (128 KiB/4-way) with a shared L3 behind it,
+# so the working set and the probe depth are sized to it.
+# The board's Ethernet MAC changes at every boot, and with it the DHCP address.
+[setups.blade3-a55]
+optee_stack   = "vendor (Mixtile/Rockchip)"
+engine        = "hardware"
+summary       = "Mixtile Blade 3 (Rockchip RK3588): Cortex-A55 cluster + OP-TEE"
+fidelity      = "silicon"
+uarch         = "Cortex-A55: in-order, L1D 32 KiB/4w, per-core L2 128 KiB/4w (512 sets), shared L3 3 MiB/12w; big.LITTLE with 4x A76"
+sec_ns        = "yes (TrustZone and OP-TEE on the SoC)"
+status        = "ready"
+ssh_host      = "192.0.2.13"    # placeholder: set the board's address
+ssh_user      = "root"
+ssh_dir       = "/root/asilomar"
+ssh_pass_var  = "BLADE3_PASS"
+guest_env     = { COVERT_KIB = "112", COVERT_BITS = "400", COVERT_DEPTH = "4", SP_EVICT = "flush", SP_TRIES = "2000" }
+
+# The only out-of-order board. COVERT_CPU = 6 pins the workloads to the A76
+# cluster (CPUs 4-7); the default is CPU 2. COVERT_KIB is the measured optimum
+# of this cluster (Fig. 3). SP_EVICT = flush and SP_TRIES = 2000 are the
+# spectre-v1 settings measured on this cluster; blade3-a55 uses the same, so
+# that the two rows differ in the cluster alone.
+[setups.blade3-a76]
+optee_stack   = "vendor (Mixtile/Rockchip)"
+engine        = "hardware"
+summary       = "Mixtile Blade 3 (Rockchip RK3588): Cortex-A76 cluster + OP-TEE"
+fidelity      = "silicon"
+uarch         = "Cortex-A76: out-of-order, L1D 64 KiB/4w, per-core L2 512 KiB/8w (1024 sets), shared L3 3 MiB/12w"
+sec_ns        = "yes (TrustZone and OP-TEE on the SoC)"
+status        = "ready"
+ssh_host      = "192.0.2.13"    # placeholder: set the board's address
+ssh_user      = "root"
+ssh_dir       = "/root/asilomar"
+ssh_pass_var  = "BLADE3_PASS"
+guest_env     = { COVERT_KIB = "384", COVERT_BITS = "400", COVERT_DEPTH = "8", COVERT_CPU = "6", SP_EVICT = "flush", SP_TRIES = "2000" }

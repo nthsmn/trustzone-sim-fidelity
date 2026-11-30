@@ -1,0 +1,31 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "xtest-min",
+  "ok": true,
+  "wall_seconds": 4.7,
+  "driver_rc": 0,
+  "metrics": {
+    "xtest_subtests": "586",
+    "xtest_failed": "0",
+    "pmu_available": "1",
+    "pmu_cycles": "51466460",
+    "pmu_instructions": "16534406",
+    "pmu_l1d_refill": "348443",
+    "pmu_l1i_refill": "1184844",
+    "pmu_l2d_refill": "154527",
+    "pmu_br_mis_pred": "487120",
+    "pmu_l1d_tlb_refill": "13846",
+    "pmu_l1i_tlb_refill": "8948"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/xtest-min/imx8mm-a53/rep-0/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/xtest-min/imx8mm-a53/rep-0/run.effective.sh",
+    "cpu_khz": 1600000,
+    "cpu_governor": "schedutil"
+  }
+}

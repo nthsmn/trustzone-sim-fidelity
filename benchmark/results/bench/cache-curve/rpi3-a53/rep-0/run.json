@@ -1,0 +1,26 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "cache-curve",
+  "ok": true,
+  "wall_seconds": 3.4,
+  "driver_rc": 0,
+  "metrics": {
+    "dense_ratio": "36.87",
+    "dense_hierarchy_visible": "1",
+    "dense_fastest": "0.1067",
+    "dense_slowest": "3.9339",
+    "paged_ratio": "6.24",
+    "paged_hierarchy_visible": "1"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/cache-curve/rpi3-a53/rep-0/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/prime-count_v2",
+    "run_sh": "benchmark/results/bench/cache-curve/rpi3-a53/rep-0/run.effective.sh",
+    "cpu_khz": 600000,
+    "cpu_governor": "powersave"
+  }
+}

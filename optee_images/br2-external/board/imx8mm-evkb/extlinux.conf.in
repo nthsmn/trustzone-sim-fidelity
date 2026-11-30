@@ -1,0 +1,6 @@
+label optee-imx8mm-evkb
+  kernel /boot/Image
+  devicetree /boot/freescale/imx8mm-evkb.dtb
+# net.ifnames=0 keeps the FEC named eth0, the name used in
+# /etc/network/interfaces.
+  append root=PARTUUID=%PARTUUID% rootwait rw console=ttymxc1,115200 net.ifnames=0

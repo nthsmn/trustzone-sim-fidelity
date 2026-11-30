@@ -1,0 +1,28 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "evict-reload",
+  "ok": true,
+  "wall_seconds": 0.8,
+  "driver_rc": 0,
+  "metrics": {
+    "evict_works": "1",
+    "pmu_available": "1",
+    "stride": "4096",
+    "thrash_kib": "2048",
+    "t_hit": "88.72",
+    "t_miss": "301.81",
+    "cal_cyc_per_line": "126.04",
+    "time_cohens_d": "-2.230",
+    "time_heldout_acc": "99.0",
+    "cycle_cohens_d": "-1.112"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/evict-reload/rpi3-a53/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/prime-count_v2",
+    "run_sh": "benchmark/results/bench/evict-reload/rpi3-a53/run.effective.sh"
+  }
+}

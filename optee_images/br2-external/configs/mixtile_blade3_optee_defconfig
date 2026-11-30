@@ -1,0 +1,127 @@
+# Mixtile Blade 3 (SBC-Blade3-0432, Rockchip RK3588) with OP-TEE.
+#
+# Boot chain: TPL/SPL (rkbin DDR init) -> BL31 (TF-A, opteed SPD)
+#             -> BL32 (OP-TEE @ 0x30000000) -> BL33 (U-Boot) -> Linux
+#
+# Mainline U-Boot and mainline Linux have no Blade 3 support; the board
+# files come from armbian/build and are applied as a U-Boot patch and a
+# custom kernel DTS directory (see board/mixtile-blade3/).
+#
+# The image is written to eMMC over USB (scripts/flash-emmc-blade3.sh).
+BR2_aarch64=y
+BR2_cortex_a76_a55=y
+# optee-test (xtest) requires C++ support in the toolchain.
+BR2_TOOLCHAIN_BUILDROOT_CXX=y
+BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_12=y
+
+BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_EUDEV=y
+BR2_TARGET_GENERIC_HOSTNAME="mixtile-blade3"
+BR2_TARGET_GENERIC_ISSUE="OP-TEE on Mixtile Blade 3 (RK3588)"
+# getty keeps the baud rate the kernel set from the console= argument in
+# extlinux.conf.
+BR2_TARGET_GENERIC_GETTY_PORT="ttyS2"
+BR2_TARGET_GENERIC_GETTY_BAUDRATE_KEEP=y
+BR2_TARGET_GENERIC_ROOT_PASSWD="optee"
+# Both Ethernet ports are configured by the rootfs overlay instead; see
+# board/mixtile-blade3/rootfs-overlay.
+# BR2_SYSTEM_DHCP is not set
+BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/rootfs-overlay"
+BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/post-build.sh"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="support/scripts/genimage.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="-c $(BINARIES_DIR)/genimage.cfg"
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/patches"
+
+# Try buildroot's source mirror before the upstream download sites.
+BR2_PRIMARY_SITE="https://sources.buildroot.net"
+
+# Linux. The Blade 3 DTS is out-of-tree (from Armbian's rockchip64-6.12
+# series) and carries the OP-TEE firmware + reserved-memory nodes.
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.12.16"
+BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/linux-optee.fragment"
+BR2_LINUX_KERNEL_DTS_SUPPORT=y
+BR2_LINUX_KERNEL_CUSTOM_DTS_DIR="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/dts"
+BR2_LINUX_KERNEL_DTB_KEEP_DIRNAME=y
+BR2_LINUX_KERNEL_INSTALL_TARGET=y
+BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
+BR2_LINUX_KERNEL_NEEDS_HOST_PYTHON3=y
+BR2_PACKAGE_LINUX_FIRMWARE=y
+# r8169 requests rtl_nic/rtl8125b-2.fw when probing the Blade 3's NICs.
+BR2_PACKAGE_LINUX_FIRMWARE_RTL_8169=y
+
+BR2_TARGET_ROOTFS_EXT2=y
+BR2_TARGET_ROOTFS_EXT2_4=y
+BR2_TARGET_ROOTFS_EXT2_SIZE="512M"
+
+# TF-A / BL31, built as ELF because Rockchip's binman FIT splits it per
+# segment. SPD=opteed makes BL31 hand off to OP-TEE as BL32.
+BR2_TARGET_ARM_TRUSTED_FIRMWARE=y
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION=y
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION_VALUE="v2.13.0"
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_PLATFORM="rk3588"
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_ADDITIONAL_VARIABLES="SPD=opteed"
+BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES="bl31/bl31.elf"
+
+# OP-TEE OS (BL32) at 0x30000000, plat-rockchip's rk3588 default.
+# CFG_RK_SECURE_BOOT_SIMULATION stays at its default y: setting it to n
+# fuses a key hash into RK3588 OTP, which is permanent.
+BR2_TARGET_OPTEE_OS=y
+# OP-TEE is pinned to a git commit after the 4.9.0 release. The rk3588 port
+# received fixes after that tag (firewall, PRNG/TRNG seeding, OTP), and
+# 4.9.0 hangs on this board between BL31 and U-Boot.
+BR2_TARGET_OPTEE_OS_CUSTOM_GIT=y
+BR2_TARGET_OPTEE_OS_CUSTOM_REPO_URL="https://github.com/OP-TEE/optee_os.git"
+BR2_TARGET_OPTEE_OS_CUSTOM_REPO_VERSION="9bcaec96ede2c8278137939d0dbad3dca887a502"
+BR2_TARGET_OPTEE_OS_NEEDS_DTC=y
+BR2_TARGET_OPTEE_OS_NEEDS_PYTHON_CRYPTOGRAPHY=y
+BR2_TARGET_OPTEE_OS_PLATFORM="rockchip"
+BR2_TARGET_OPTEE_OS_PLATFORM_FLAVOR="rk3588"
+BR2_TARGET_OPTEE_OS_ADDITIONAL_VARIABLES="CFG_TEE_CORE_LOG_LEVEL=4 CFG_RK_SECURE_BOOT=n CFG_CORE_ASLR=n CFG_EARLY_CONSOLE=y CFG_EARLY_CONSOLE_BAUDRATE=115200"
+# tee.elf is required: rockchip's binman FIT node uses fit,operation =
+# "split-elf", which cannot consume the flat tee.bin.
+BR2_TARGET_OPTEE_OS_CORE_IMAGES="tee.bin tee-raw.bin tee.elf tee-*_v2.bin"
+
+# DDR init blob. The file name must be the revision present at the rkbin
+# commit that buildroot pins (v1.18). One blob covers LPDDR4/4X/5 and
+# detects the capacity at run time.
+BR2_PACKAGE_ROCKCHIP_RKBIN=y
+BR2_PACKAGE_ROCKCHIP_RKBIN_TPL_FILENAME="bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.18.bin"
+
+# U-Boot v2026.07 + Armbian's Blade 3 board files (applied via patch above).
+BR2_TARGET_UBOOT=y
+BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
+BR2_TARGET_UBOOT_CUSTOM_VERSION=y
+BR2_TARGET_UBOOT_CUSTOM_VERSION_VALUE="2026.07"
+BR2_TARGET_UBOOT_BOARD_DEFCONFIG="mixtile-blade3-rk3588"
+BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OPTEE_BOARDS_PATH)/board/mixtile-blade3/uboot.fragment"
+BR2_TARGET_UBOOT_NEEDS_DTC=y
+BR2_TARGET_UBOOT_NEEDS_PYLIBFDT=y
+BR2_TARGET_UBOOT_NEEDS_PYELFTOOLS=y
+BR2_TARGET_UBOOT_NEEDS_OPENSSL=y
+BR2_TARGET_UBOOT_NEEDS_GNUTLS=y
+BR2_TARGET_UBOOT_NEEDS_UTIL_LINUX=y
+BR2_TARGET_UBOOT_NEEDS_ATF_BL31=y
+BR2_TARGET_UBOOT_NEEDS_ATF_BL31_ELF=y
+BR2_TARGET_UBOOT_NEEDS_OPTEE_TEE=y
+BR2_TARGET_UBOOT_NEEDS_OPTEE_TEE_ELF=y
+BR2_TARGET_UBOOT_NEEDS_ROCKCHIP_RKBIN=y
+BR2_TARGET_UBOOT_FORMAT_CUSTOM=y
+BR2_TARGET_UBOOT_FORMAT_CUSTOM_NAME="u-boot-rockchip.bin"
+
+# Normal-world OP-TEE userland.
+BR2_PACKAGE_OPTEE_CLIENT=y
+BR2_PACKAGE_OPTEE_TEST=y
+BR2_PACKAGE_OPTEE_EXAMPLES=y
+
+BR2_PACKAGE_OPENSSH=y
+BR2_PACKAGE_OPENSSH_SERVER=y
+BR2_PACKAGE_OPENSSH_CLIENT=y
+
+BR2_PACKAGE_HOST_DOSFSTOOLS=y
+BR2_PACKAGE_HOST_DTC=y
+BR2_PACKAGE_HOST_GENIMAGE=y
+BR2_PACKAGE_HOST_MTOOLS=y
+BR2_PACKAGE_HOST_UBOOT_TOOLS=y
+BR2_PACKAGE_HOST_UBOOT_TOOLS_FIT_SUPPORT=y

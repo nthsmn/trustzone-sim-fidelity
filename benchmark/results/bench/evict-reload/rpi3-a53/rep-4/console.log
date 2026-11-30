@@ -1,0 +1,16 @@
+ASILOMAR-BEGIN evict-reload
+=== Evict+Reload channel (single-line class, no cache maintenance) ===
+lines/set=64 bits=200 stride=4096 B thrash=2048 KiB cntfrq=19200000 Hz pmu_available=1
+calibration: t_miss=273.3 ticks  t_hit=84.1 ticks  evict_works=1
+calibration cycles: miss=12195.5 hit=4836.2  extra=114.99 cycles/line
+
+probe time (ticks) by secret bit:
+  bit=0 (victim pulled set0 back -> HIT ): n=108 mean=   100.70 sd=  130.27
+  bit=1 (set0 still evicted      -> MISS): n= 92 mean=   282.29 sd=   89.41
+
+ER evict_works=1 pmu_available=1 lines=64 bits=200 stride=4096 thrash_kib=2048 cntfrq=19200000
+ER t_hit=84.12 t_miss=273.34
+ER cal_cyc_hit=4836.2 cal_cyc_miss=12195.5 cal_cyc_per_line=114.99
+ER time_mean0=100.704 time_mean1=282.293 time_d=-1.602 time_acc=97.0
+ER cycle_mean0=7911.1 cycle_mean1=13523.1 cycle_d=-0.991
+ASILOMAR-END evict-reload rc=0

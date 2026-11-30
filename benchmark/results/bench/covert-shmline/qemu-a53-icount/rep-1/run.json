@@ -1,0 +1,30 @@
+{
+  "setup": "qemu-a53-icount",
+  "engine": "qemu",
+  "fidelity": "functional + virtual-time determinism",
+  "workload": "covert-shmline",
+  "ok": true,
+  "wall_seconds": 27.0,
+  "driver_rc": 0,
+  "metrics": {
+    "time_cohens_d": "-0.070",
+    "time_heldout_acc": "59.0",
+    "t_touched": "16.375",
+    "t_untouched": "16.409",
+    "l1_cohens_d": "0.000",
+    "l1_heldout_acc": "44.0",
+    "refill_cohens_d": "0.000",
+    "refill_heldout_acc": "44.0",
+    "ctrl_outside_acc": "52.0",
+    "ctrl_outside_d": "0.125",
+    "ctrl_noinvoke_acc": "52.0",
+    "probe_offset": "32768",
+    "nprobe": "64",
+    "stride": "64"
+  },
+  "spawn_cmd": "cd /work/sim_env/src/optee/out/bin && /work/sim_env/build/qemu/install/bin/qemu-system-aarch64 -nographic -smp 2 -cpu max,sme=on,pauth-impdef=on -d unimp -semihosting-config enable=on,target=native -m 1057 -bios bl1.bin -initrd rootfs.cpio.gz -kernel Image -append 'console=ttyAMA0,38400 keep_bootcon root=/dev/vda2 ' -machine virt,acpi=off,secure=on,mte=off,gic-version=3,virtualization=false  -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0,max-bytes=1024,period=1000 -netdev user,id=vmnic -device virtio-net-device,netdev=vmnic  -serial mon:stdio -serial file:serial1.log -cpu cortex-a53 -icount shift=0,sleep=off",
+  "info": {
+    "qemu_bin": "/work/sim_env/build/qemu/install/bin/qemu-system-aarch64",
+    "plugin_log": null
+  }
+}

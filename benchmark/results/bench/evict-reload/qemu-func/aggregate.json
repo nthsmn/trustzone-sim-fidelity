@@ -1,0 +1,92 @@
+{
+  "setup": "qemu-func",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "evict-reload",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 5.9,
+  "metrics": {
+    "cal_cyc_per_line": {
+      "mean": 197.01,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        197.01
+      ]
+    },
+    "cycle_cohens_d": {
+      "mean": -0.306,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.306
+      ]
+    },
+    "evict_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "stride": {
+      "mean": 4096.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4096.0
+      ]
+    },
+    "t_hit": {
+      "mean": 2453.66,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2453.66
+      ]
+    },
+    "t_miss": {
+      "mean": 105984.12,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        105984.12
+      ]
+    },
+    "thrash_kib": {
+      "mean": 2048.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2048.0
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -0.429,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.429
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 57.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        57.0
+      ]
+    }
+  }
+}

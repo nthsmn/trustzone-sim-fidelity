@@ -1,0 +1,59 @@
+# Dev container: toolchains for gem5, QEMU and the OP-TEE stack.
+#
+#   source ./env.sh                 # exports HOST_UID / HOST_GID
+#   docker compose build            # build the dev image
+#   docker compose run --rm dev     # interactive shell in /work
+#
+# or through the Makefile: make docker-build / make shell / make gem5 ...
+
+services:
+  dev:
+    build:
+      context: sim_env/docker
+      dockerfile: Dockerfile
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    image: asilomar-dev:latest
+    container_name: asilomar-dev
+    hostname: asilomar
+    init: true
+    stdin_open: true
+    tty: true
+    working_dir: /work
+    volumes:
+      - .:/work
+      - ccache:/ccache
+    environment:
+      CCACHE_DIR: /ccache
+      CCACHE_MAXSIZE: ${CCACHE_MAXSIZE:-20G}
+    # `compose run` publishes these only with --service-ports
+    # (`make shell` and `make run-optee` pass it).
+    ports:
+      - "127.0.0.1:1234:1234"   # QEMU gdbstub (-s)
+      - "127.0.0.1:7000:7000"   # gem5 remote GDB (port 7000 + cpu id)
+      - "127.0.0.1:3456:3456"   # gem5 m5term (system.terminal)
+      - "127.0.0.1:5522:5522"   # ssh forward into simulated guest
+    command: /bin/bash
+
+  # One-shot builders:  docker compose --profile build run --rm build-gem5
+  build-gem5:
+    extends: dev
+    container_name: asilomar-build-gem5
+    profiles: ["build"]
+    command: ./sim_env/scripts/build-gem5.sh
+
+  build-qemu:
+    extends: dev
+    container_name: asilomar-build-qemu
+    profiles: ["build"]
+    command: ./sim_env/scripts/build-qemu.sh
+
+  build-optee:
+    extends: dev
+    container_name: asilomar-build-optee
+    profiles: ["build"]
+    command: ./sim_env/scripts/build-optee.sh
+
+volumes:
+  ccache:

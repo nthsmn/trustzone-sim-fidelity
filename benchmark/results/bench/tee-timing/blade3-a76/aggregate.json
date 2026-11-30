@@ -1,0 +1,84 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "tee-timing",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 0.8,
+  "metrics": {
+    "cntfrq_hz": {
+      "mean": 24000000.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        24000000.0,
+        24000000.0,
+        24000000.0,
+        24000000.0,
+        24000000.0
+      ]
+    },
+    "min_work_90": {
+      "mean": 256.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        256.0,
+        256.0,
+        256.0,
+        256.0,
+        256.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "slope_ticks_per_iter": {
+      "mean": 0.0621796,
+      "sd": 0.001292313522331173,
+      "n": 5,
+      "values": [
+        0.061168,
+        0.061988,
+        0.064668,
+        0.061906,
+        0.061168
+      ]
+    },
+    "tee_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tee_time_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "setup": "qemu-icount",
+  "engine": "qemu",
+  "fidelity": "functional + virtual-time determinism",
+  "workload": "spectre-v1",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 26.0,
+  "metrics": {
+    "bytes_recovered": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "evict_mode": {
+      "raw": "thrash",
+      "n": 0
+    },
+    "readout_works": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "recovery_acc": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "t_touched": {
+      "mean": 7.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        7.0
+      ]
+    },
+    "t_untouched": {
+      "mean": 7.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        7.0
+      ]
+    },
+    "verdict": {
+      "raw": "UNANSWERABLE",
+      "n": 0
+    }
+  }
+}

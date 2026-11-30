@@ -1,0 +1,20 @@
+image sdcard.img {
+	hdimage {
+		partition-table-type = "gpt"
+	}
+
+	# i.MX8M Mini boot ROM reads the bootloader from 33 KiB on SD/eMMC
+	# (8MN/8MP use 32 KiB; 8MM matches 8MQ). flash.bin is the binman
+	# output: SPL + DDR training firmware + FIT(BL31, OP-TEE, U-Boot).
+	partition imx-boot {
+		in-partition-table = "no"
+		image = "flash.bin"
+		offset = 33K
+	}
+
+	partition rootfs {
+		offset = 8M
+		image = "rootfs.ext4"
+		partition-uuid = %PARTUUID%
+	}
+}

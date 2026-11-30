@@ -1,0 +1,64 @@
+{
+  "setup": "gem5-timing-cpt",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "cache-curve",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 470.5,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 0.0382,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0382
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 42.83,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        42.83
+      ]
+    },
+    "dense_slowest": {
+      "mean": 1.6382,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.6382
+      ]
+    },
+    "gem5.stats": {
+      "raw": null,
+      "n": 0
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 15.91,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        15.91
+      ]
+    }
+  }
+}

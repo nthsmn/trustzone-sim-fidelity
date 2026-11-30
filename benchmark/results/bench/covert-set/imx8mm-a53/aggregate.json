@@ -1,0 +1,68 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "covert-set",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 1.2,
+  "metrics": {
+    "follow_delta": {
+      "mean": 2.0382000000000002,
+      "sd": 0.09898767600060118,
+      "n": 5,
+      "values": [
+        2.091,
+        1.862,
+        2.06,
+        2.158,
+        2.02
+      ]
+    },
+    "follow_z": {
+      "mean": 3.8648,
+      "sd": 0.7018134794943738,
+      "n": 5,
+      "values": [
+        3.737,
+        3.159,
+        4.278,
+        3.156,
+        4.994
+      ]
+    },
+    "global_sd": {
+      "mean": 0.9244,
+      "sd": 0.03442440994410797,
+      "n": 5,
+      "values": [
+        0.88,
+        0.916,
+        0.911,
+        0.985,
+        0.93
+      ]
+    },
+    "pmu_available": {
+      "raw": null,
+      "n": 0
+    },
+    "refill_cohens_d": {
+      "raw": null,
+      "n": 0
+    },
+    "refill_heldout_acc": {
+      "raw": null,
+      "n": 0
+    },
+    "time_cohens_d": {
+      "raw": null,
+      "n": 0
+    },
+    "time_heldout_acc": {
+      "raw": null,
+      "n": 0
+    }
+  }
+}

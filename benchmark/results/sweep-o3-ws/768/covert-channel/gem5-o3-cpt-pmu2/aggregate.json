@@ -1,0 +1,216 @@
+{
+  "setup": "gem5-o3-cpt-pmu2",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "covert-channel",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 741.3,
+  "metrics": {
+    "gem5.blocks": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "gem5.br_mis_pred": {
+      "mean": 527869.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        527869.0
+      ]
+    },
+    "gem5.cores_active": {
+      "mean": 8.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        8.0
+      ]
+    },
+    "gem5.cycles": {
+      "mean": 340449619.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        340449619.0
+      ]
+    },
+    "gem5.hostSeconds": {
+      "mean": 728.8,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        728.8
+      ]
+    },
+    "gem5.instructions": {
+      "mean": 100084504.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        100084504.0
+      ]
+    },
+    "gem5.l1d_refill": {
+      "mean": 4752788.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4752788.0
+      ]
+    },
+    "gem5.l1d_tlb_refill": {
+      "mean": 2637787.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2637787.0
+      ]
+    },
+    "gem5.l1i_refill": {
+      "mean": 558562.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        558562.0
+      ]
+    },
+    "gem5.l1i_tlb_refill": {
+      "mean": 56851.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        56851.0
+      ]
+    },
+    "gem5.l2_accesses": {
+      "mean": 4652532.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4652532.0
+      ]
+    },
+    "gem5.l2d_refill": {
+      "mean": 451643.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        451643.0
+      ]
+    },
+    "gem5.simInsts": {
+      "mean": 99602930.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        99602930.0
+      ]
+    },
+    "gem5.simSeconds": {
+      "mean": 0.085112,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.085112
+      ]
+    },
+    "gem5.simTicks": {
+      "mean": 85112404750.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        85112404750.0
+      ]
+    },
+    "gem5.stats": {
+      "raw": "ok",
+      "n": 0
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": 0.365,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.365
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 46.7,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        46.7
+      ]
+    },
+    "refill_mean0": {
+      "mean": 344.863,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        344.863
+      ]
+    },
+    "refill_mean1": {
+      "mean": 306.273,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        306.273
+      ]
+    },
+    "refill_polarity": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "throughput_bps": {
+      "mean": 4854.6,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4854.6
+      ]
+    },
+    "time_cohens_d": {
+      "mean": 0.368,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.368
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 46.7,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        46.7
+      ]
+    },
+    "time_polarity": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    }
+  }
+}

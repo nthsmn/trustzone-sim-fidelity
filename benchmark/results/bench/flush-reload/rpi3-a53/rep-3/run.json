@@ -1,0 +1,27 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "flush-reload",
+  "ok": true,
+  "wall_seconds": 0.5,
+  "driver_rc": 0,
+  "metrics": {
+    "flush_works": "1",
+    "pmu_available": "1",
+    "t_hit": "65.28",
+    "t_miss": "232.97",
+    "time_cohens_d": "-4.341",
+    "time_heldout_acc": "99.0",
+    "time_mean0": "61.361",
+    "time_mean1": "247.576",
+    "cycle_cohens_d": "-3.501"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/flush-reload/rpi3-a53/rep-3/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/prime-count_v2",
+    "run_sh": "benchmark/results/bench/flush-reload/rpi3-a53/rep-3/run.effective.sh"
+  }
+}

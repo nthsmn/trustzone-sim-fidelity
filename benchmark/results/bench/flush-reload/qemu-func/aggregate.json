@@ -1,0 +1,84 @@
+{
+  "setup": "qemu-func",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "flush-reload",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 8.7,
+  "metrics": {
+    "cycle_cohens_d": {
+      "mean": -0.262,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.262
+      ]
+    },
+    "flush_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "t_hit": {
+      "mean": 1963.44,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1963.44
+      ]
+    },
+    "t_miss": {
+      "mean": 3240.34,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        3240.34
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -0.344,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.344
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 58.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        58.0
+      ]
+    },
+    "time_mean0": {
+      "mean": 1115.796,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1115.796
+      ]
+    },
+    "time_mean1": {
+      "mean": 3478.848,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        3478.848
+      ]
+    }
+  }
+}

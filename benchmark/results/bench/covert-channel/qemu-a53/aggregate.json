@@ -1,0 +1,76 @@
+{
+  "setup": "qemu-a53",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "covert-channel",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 23.4,
+  "metrics": {
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 55.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        55.0
+      ]
+    },
+    "refill_mean0": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "refill_mean1": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "throughput_bps": {
+      "mean": 798.7,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        798.7
+      ]
+    },
+    "time_cohens_d": {
+      "mean": 0.068,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.068
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 51.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        51.0
+      ]
+    }
+  }
+}

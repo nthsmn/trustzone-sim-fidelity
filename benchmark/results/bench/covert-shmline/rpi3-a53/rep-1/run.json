@@ -1,0 +1,32 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "covert-shmline",
+  "ok": true,
+  "wall_seconds": 2.1,
+  "driver_rc": 0,
+  "metrics": {
+    "time_cohens_d": "-3.998",
+    "time_heldout_acc": "96.0",
+    "t_touched": "40.098",
+    "t_untouched": "146.023",
+    "l1_cohens_d": "0.007",
+    "l1_heldout_acc": "57.0",
+    "refill_cohens_d": "-0.938",
+    "refill_heldout_acc": "98.0",
+    "ctrl_outside_acc": "55.0",
+    "ctrl_outside_d": "-0.200",
+    "ctrl_noinvoke_acc": "57.0",
+    "probe_offset": "32768",
+    "nprobe": "64",
+    "stride": "64"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/covert-shmline/rpi3-a53/rep-1/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/prime-count_v2",
+    "run_sh": "benchmark/results/bench/covert-shmline/rpi3-a53/rep-1/run.effective.sh"
+  }
+}

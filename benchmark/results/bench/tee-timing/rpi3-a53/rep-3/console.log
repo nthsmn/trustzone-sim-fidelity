@@ -1,0 +1,36 @@
+ASILOMAR-BEGIN tee-timing
+=== Secure-world TIMING channel (architectural, not cache) ===
+cpu=2 cntfrq=19200000 Hz pmu_available=1 trials=20
+TEE impl_id=1 impl_caps=1 gen_caps=0x9
+shm: id=1 size=4096 at 0x7f89f6e000
+session opened: 1
+secret_len=8
+
+spin calibration (not secret-dependent):
+  iters=      0  invoke=    2832 ticks
+  iters=   1000  invoke=    3472 ticks
+  iters=   4000  invoke=    3870 ticks
+  iters=  16000  invoke=    6562 ticks
+  iters=  64000  invoke=   16340 ticks
+  iters= 256000  invoke=   56134 ticks
+TT slope_ticks_per_iter=0.208211 spin_empty=2832 spin_max=56134 tee_time_works=1
+
+channel sweep (paired, order-alternated):
+        work     mean_bad    mean_good          d     acc%      delta
+          64       3007.2       3068.6      0.266     40.0       61.4
+TT work=64 mean_bad=3007.2 mean_good=3068.6 d=0.266 acc=40.0 delta=61.4
+         256       3049.7       3342.8      1.300     75.0      293.1
+TT work=256 mean_bad=3049.7 mean_good=3342.8 d=1.300 acc=75.0 delta=293.1
+        1024       3032.7       4687.6      6.379    100.0     1654.9
+TT work=1024 mean_bad=3032.7 mean_good=4687.6 d=6.379 acc=100.0 delta=1654.9
+        4096       2998.2       9799.1     26.669    100.0     6801.0
+TT work=4096 mean_bad=2998.2 mean_good=9799.1 d=26.669 acc=100.0 delta=6801.0
+       16384       2966.2      30297.1     93.655    100.0    27330.8
+TT work=16384 mean_bad=2966.2 mean_good=30297.1 d=93.655 acc=100.0 delta=27330.8
+       65536       2973.2     111470.6    415.978    100.0   108497.4
+TT work=65536 mean_bad=2973.2 mean_good=111470.6 d=415.978 acc=100.0 delta=108497.4
+
+TT tee_available=1 pmu_available=1 tee_time_works=1 secret_len=8 cntfrq=19200000
+TT slope_ticks_per_iter=0.208211
+TT min_work_90=1024
+ASILOMAR-END tee-timing rc=0

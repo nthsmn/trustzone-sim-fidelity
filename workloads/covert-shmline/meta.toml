@@ -1,0 +1,88 @@
+description = "Shared line: a normal-world Evict+Reload recovers whether the secure-world TA read a given line of the shared memref. Measures residency where Prime+Count measures occupancy, with the unmodified Prime+Count sender TA. The threat model is weaker than Prime+Count's (the worlds must share a buffer) and a normal-world sender is at least as strong, so a positive is not specific to TrustZone."
+requires_guest_bin = true
+needs_tee = true
+timeout = 7200
+
+# Main row. Probe window at SL_OFF (default 32768): inside bit 0's ~64 KiB
+# footprint, outside bit 1's ~1 KiB.
+[[metrics]]
+name = "time_cohens_d"
+regex = "SL time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=([-0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "SL time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=[-0-9.]+ time_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_touched"
+regex = "SL time_mean0=([-0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_untouched"
+regex = "SL time_mean0=[-0-9.]+ time_mean1=([-0-9.]+)"
+group = 1
+
+# L1-refill statistic. Recorded next to the timing one because the two can
+# disagree under an exclusive L2 (see the 0x17 caveat below).
+[[metrics]]
+name = "l1_cohens_d"
+regex = "SL l1_mean0=[-0-9.]+ l1_mean1=[-0-9.]+ l1_d=([-0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "l1_heldout_acc"
+regex = "SL l1_mean0=[-0-9.]+ l1_mean1=[-0-9.]+ l1_d=[-0-9.]+ l1_acc=([0-9.]+)"
+group = 1
+
+# Caveat: with a mostly-exclusive L2 in gem5, PMU event 0x17 (L2D_CACHE_REFILL)
+# does not mean "L2 miss". gem5 counts it on L2 fills, and an exclusive L2 is
+# filled on L1 eviction, not on a miss, so a resident probe reads a few counts
+# and not 0. Do not read refill_* as L2 misses on such a row.
+[[metrics]]
+name = "refill_cohens_d"
+regex = "SL refill_mean0=[-0-9.]+ refill_mean1=[-0-9.]+ refill_d=([-0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "refill_heldout_acc"
+regex = "SL refill_mean0=[-0-9.]+ refill_mean1=[-0-9.]+ refill_d=[-0-9.]+ refill_acc=([0-9.]+)"
+group = 1
+
+# Gates. The main row means nothing unless both are near 50 %.
+# Probe outside both footprints: the invoke costs the same, so this separates
+# the TA's reads from an invoke that disturbs the cache as a whole.
+[[metrics]]
+name = "ctrl_outside_acc"
+regex = "SL_CTRL_OUTSIDE time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=[-0-9.]+ time_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "ctrl_outside_d"
+regex = "SL_CTRL_OUTSIDE time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=([-0-9.]+)"
+group = 1
+
+# TA never invoked.
+[[metrics]]
+name = "ctrl_noinvoke_acc"
+regex = "SL_CTRL_NOINVOKE time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=[-0-9.]+ time_acc=([0-9.]+)"
+group = 1
+
+# Probe geometry. Recorded per row because the probe only works while
+# nprobe <= sets_touched x ways at the given stride.
+[[metrics]]
+name = "probe_offset"
+regex = "SL mode=\\S+ shm_kib=[0-9]+ off=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "nprobe"
+regex = "SL mode=\\S+ shm_kib=[0-9]+ off=[0-9]+ nprobe=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "stride"
+regex = "SL mode=\\S+ shm_kib=[0-9]+ off=[0-9]+ nprobe=[0-9]+ stride=([0-9]+)"
+group = 1

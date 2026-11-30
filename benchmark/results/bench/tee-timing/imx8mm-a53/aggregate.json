@@ -1,0 +1,84 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "tee-timing",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 0.9,
+  "metrics": {
+    "cntfrq_hz": {
+      "mean": 8000000.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        8000000.0,
+        8000000.0,
+        8000000.0,
+        8000000.0,
+        8000000.0
+      ]
+    },
+    "min_work_90": {
+      "mean": 217.6,
+      "sd": 76.8,
+      "n": 5,
+      "values": [
+        256.0,
+        256.0,
+        256.0,
+        256.0,
+        64.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "slope_ticks_per_iter": {
+      "mean": 0.026600000000000002,
+      "sd": 3.805259518088124e-05,
+      "n": 5,
+      "values": [
+        0.026625,
+        0.026598,
+        0.026629,
+        0.026621,
+        0.026527
+      ]
+    },
+    "tee_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tee_time_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

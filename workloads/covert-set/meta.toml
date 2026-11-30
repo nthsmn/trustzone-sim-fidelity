@@ -1,0 +1,51 @@
+description = "Set placement (set-resolved Prime+Count): the same TA command is invoked at two memref offsets and L2 refills are imaged per set through /proc/self/pagemap, so the footprint of the world switch cancels. Needs the guest PMU."
+requires_guest_bin = true   # execs a receiver staged into the guest rootfs
+requires_guest_pmu = true   # counts event 0x17, no timing fallback: not applicable on gem5 without with_pmu
+needs_tee = true
+timeout = 14400
+
+# The receiver prints "COVERT key=value" summary lines. pmu_available=0 means
+# the platform has no cache-refill PMU (functional model), so only the timing
+# statistic is available.
+[[metrics]]
+name = "pmu_available"
+regex = "COVERT pmu_available=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "refill_cohens_d"
+regex = "refill_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "refill_heldout_acc"
+regex = "refill_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_cohens_d"
+regex = "time_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "time_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "follow_delta"
+regex = "follow_delta=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "follow_z"
+regex = "follow_z=(-?[0-9.]+)"
+group = 1
+
+# Per-set noise floor (sd of the paired excess over all sets). follow_delta is
+# in raw refill counts, whose scale differs between platforms, so compare
+# follow_delta / global_sd across platforms, not follow_delta.
+[[metrics]]
+name = "global_sd"
+regex = "global_sd=([0-9.]+)"
+group = 1

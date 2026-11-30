@@ -1,0 +1,18 @@
+# The Blade 3 has two RTL8125 NICs. net.ifnames=0 on the kernel command line
+# keeps them named eth0/eth1 (otherwise enP2p35s0/enP2p36s0).
+#
+# "auto", not "allow-hotplug": ifup -a only processes "auto" interfaces, and
+# these NICs already exist when networking starts so no hotplug event fires.
+#
+# The pre-up script waits for the link before DHCP; without it udhcpc gives up
+# before the RTL8125 finishes negotiating and the interface is left down.
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+	pre-up /etc/network/wait-carrier eth0
+
+auto eth1
+iface eth1 inet dhcp
+	pre-up /etc/network/wait-carrier eth1

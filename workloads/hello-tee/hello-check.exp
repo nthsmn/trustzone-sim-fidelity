@@ -1,0 +1,39 @@
+#!/usr/bin/expect -f
+#
+# Boot the OP-TEE qemu_v8 stack and run the hello-world TA: the normal-world
+# client passes 42 to the TA in the secure world, which increments it.
+# Success is "TA incremented value to 43" on the console.
+#
+# Env (set by sim_env/scripts/check-hello.sh): QEMU, QEMU_CHECK_ARGS
+# Must be started from the directory holding bl1.bin/Image/rootfs.cpio.gz.
+
+set timeout 300
+
+spawn sh -c "$::env(QEMU) $::env(QEMU_CHECK_ARGS)"
+
+expect {
+    "Kernel panic" { puts "\n!! kernel panic"; exit 1 }
+    timeout        { puts "\n!! timeout waiting for login"; exit 1 }
+    "login:"
+}
+send -- "root\r"
+expect {
+    timeout { puts "\n!! timeout waiting for shell"; exit 1 }
+    -re "# $"
+}
+send -- "optee_example_hello_world\r"
+expect {
+    -re "TA incremented value to 43" {
+        expect -re "# $"
+        send -- "poweroff -f\r"
+        expect -re "reboot: Power down" {}
+        # Let QEMU exit on its own so that plugins (-plugin ...) flush
+        # their final statistics.
+        set timeout 60
+        expect eof
+        puts "\n== HELLO WORLD TA: SUCCESS (42 -> 43 through the TEE) =="
+        exit 0
+    }
+    timeout { puts "\n!! hello world TA did not respond"; exit 1 }
+    "Segmentation fault" { puts "\n!! client crashed"; exit 1 }
+}

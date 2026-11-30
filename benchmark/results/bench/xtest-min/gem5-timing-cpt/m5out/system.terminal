@@ -1,0 +1,103 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN xtest-min
+xtest-min subset: regression_1001 regression_1004 regression_1005 regression_4001
+no pmustat: running xtest bare
+Test ID: regression_1001
+Test ID: regression_1004
+Test ID: regression_1005
+Test ID: regression_4001
+Run test suite with level=0
+
+TEE test application started over default TEE instance
+######################################################
+#
+# regression+pkcs11
+#
+######################################################
+ 
+* regression_1001 Core self tests
+o regression_1001.1 Core self tests
+  regression_1001.1 OK
+o regression_1001.2 Core dt_driver self tests
+  regression_1001.2 OK
+o regression_1001.3 Core transfer list self tests
+Transfer List tests not supported, skipping
+  regression_1001.3 OK
+  regression_1001 OK
+ 
+* regression_1004 Test User Crypt TA
+o regression_1004.1 AES encrypt
+  regression_1004.1 OK
+o regression_1004.2 AES decrypt
+  regression_1004.2 OK
+o regression_1004.3 SHA-256 test, 3 bytes input
+  regression_1004.3 OK
+o regression_1004.4 AES-256 ECB encrypt (32B, fixed key)
+  regression_1004.4 OK
+o regression_1004.5 AES-256 ECB decrypt (32B, fixed key)
+  regression_1004.5 OK
+  regression_1004 OK
+ 
+* regression_1005 Many sessions
+  regression_1005 OK
+ 
+* regression_4001 Test TEE Internal API hash operations
+o regression_4001.1 Hash case 0 algo 0x50000001
+  regression_4001.1 OK
+o regression_4001.2 Hash case 1 algo 0x50000002
+  regression_4001.2 OK
+o regression_4001.3 Hash case 2 algo 0x50000003
+  regression_4001.3 OK
+o regression_4001.4 Hash case 3 algo 0x50000004
+  regression_4001.4 OK
+o regression_4001.5 Hash case 4 algo 0x50000004
+  regression_4001.5 OK
+o regression_4001.6 Hash case 5 algo 0x50000005
+  regression_4001.6 OK
+o regression_4001.7 Hash case 6 algo 0x50000006
+  regression_4001.7 OK
+o regression_4001.8 Hash case 7 algo 0x50000008
+  regression_4001.8 OK
+o regression_4001.9 Hash case 8 algo 0x50000008
+  regression_4001.9 OK
+o regression_4001.10 Hash case 9 algo 0x50000009
+  regression_4001.10 OK
+o regression_4001.11 Hash case 10 algo 0x50000009
+  regression_4001.11 OK
+o regression_4001.12 Hash case 11 algo 0x5000000a
+  regression_4001.12 OK
+o regression_4001.13 Hash case 12 algo 0x5000000a
+  regression_4001.13 OK
+o regression_4001.14 Hash case 13 algo 0x5000000b
+  regression_4001.14 OK
+o regression_4001.15 Hash case 14 algo 0x5000000b
+  regression_4001.15 OK
+o regression_4001.16 Hash case 15 algo 0x50000101
+  regression_4001.16 OK
+o regression_4001.17 Hash case 16 algo 0x50000101
+  regression_4001.17 OK
+o regression_4001.18 Hash case 17 algo 0x50000102
+  regression_4001.18 OK
+o regression_4001.19 Hash case 18 algo 0x50000102
+  regression_4001.19 OK
+o regression_4001.20 Hash case 19 algo 0x50000007
+  regression_4001.20 OK
+o regression_4001.21 Hash case 20 algo 0x50000007
+  regression_4001.21 OK
+  regression_4001 OK
++-----------------------------------------------------
+Result of testsuite regression+pkcs11 filtered by "regression_1001":
+Result of testsuite regression+pkcs11 filtered by "regression_1004":
+Result of testsuite regression+pkcs11 filtered by "regression_1005":
+Result of testsuite regression+pkcs11 filtered by "regression_4001":
+regression_1001 OK
+regression_1004 OK
+regression_1005 OK
+regression_4001 OK
++-----------------------------------------------------
+586 subtests of which 0 failed
+4 test cases of which 0 failed
+141 test cases were skipped
+TEE test application done!
+ASILOMAR-END xtest-min rc=0
+ASILOMAR-WORKLOAD-DONE

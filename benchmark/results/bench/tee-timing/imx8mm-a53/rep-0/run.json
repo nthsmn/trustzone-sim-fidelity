@@ -1,0 +1,26 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "tee-timing",
+  "ok": true,
+  "wall_seconds": 0.9,
+  "driver_rc": 0,
+  "metrics": {
+    "tee_available": "1",
+    "tee_time_works": "1",
+    "pmu_available": "1",
+    "slope_ticks_per_iter": "0.026625",
+    "min_work_90": "256",
+    "cntfrq_hz": "8000000"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/tee-timing/imx8mm-a53/rep-0/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/tee-timing/imx8mm-a53/rep-0/run.effective.sh",
+    "cpu_khz": 1600000,
+    "cpu_governor": "schedutil"
+  }
+}

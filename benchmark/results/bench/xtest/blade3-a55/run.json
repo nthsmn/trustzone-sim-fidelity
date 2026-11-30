@@ -1,0 +1,31 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "xtest",
+  "ok": true,
+  "wall_seconds": 2314.4,
+  "driver_rc": 0,
+  "metrics": {
+    "xtest_subtests": "35558",
+    "xtest_failed": "0",
+    "pmu_available": "1",
+    "pmu_cycles": "8917494581",
+    "pmu_instructions": "3023152216",
+    "pmu_l1d_refill": "61272298",
+    "pmu_l1i_refill": "198340843",
+    "pmu_l2d_refill": "106509750",
+    "pmu_br_mis_pred": "84198987",
+    "pmu_l1d_tlb_refill": "64445979",
+    "pmu_l1i_tlb_refill": "19450302"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/xtest/blade3-a55/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/xtest/blade3-a55/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

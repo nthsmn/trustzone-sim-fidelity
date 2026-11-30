@@ -1,0 +1,76 @@
+{
+  "setup": "qemu-func",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "xtest",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 987.7,
+  "metrics": {
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "pmu_br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_cycles": {
+      "mean": 79724991976.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        79724991976.0
+      ]
+    },
+    "pmu_instructions": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1d_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1d_tlb_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1i_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l1i_tlb_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_l2d_refill": {
+      "raw": null,
+      "n": 0
+    },
+    "pmu_unsupported": {
+      "raw": "br_mis_pred,instructions,l1d_refill,l1d_tlb_refill,l1i_refill,l1i_tlb_refill,l2d_refill",
+      "n": 0
+    },
+    "xtest_failed": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "xtest_subtests": {
+      "mean": 41482.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        41482.0
+      ]
+    }
+  }
+}

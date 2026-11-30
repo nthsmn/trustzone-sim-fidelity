@@ -1,0 +1,30 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "evict-reload",
+  "ok": true,
+  "wall_seconds": 0.7,
+  "driver_rc": 0,
+  "metrics": {
+    "evict_works": "1",
+    "pmu_available": "1",
+    "stride": "4096",
+    "thrash_kib": "2048",
+    "t_hit": "16.97",
+    "t_miss": "75.28",
+    "cal_cyc_per_line": "191.18",
+    "time_cohens_d": "-23.719",
+    "time_heldout_acc": "100.0",
+    "cycle_cohens_d": "-13.953"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/evict-reload/imx8mm-a53/rep-4/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/evict-reload/imx8mm-a53/rep-4/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

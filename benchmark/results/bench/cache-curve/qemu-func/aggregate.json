@@ -1,0 +1,60 @@
+{
+  "setup": "qemu-func",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "cache-curve",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 8.5,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 35.0026,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        35.0026
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 1.88,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.88
+      ]
+    },
+    "dense_slowest": {
+      "mean": 65.9475,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        65.9475
+      ]
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 23.9,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        23.9
+      ]
+    }
+  }
+}

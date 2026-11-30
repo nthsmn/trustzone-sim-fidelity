@@ -1,0 +1,29 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "flush-reload",
+  "ok": true,
+  "wall_seconds": 0.5,
+  "driver_rc": 0,
+  "metrics": {
+    "flush_works": "1",
+    "pmu_available": "1",
+    "t_hit": "8.84",
+    "t_miss": "72.41",
+    "time_cohens_d": "-15.233",
+    "time_heldout_acc": "100.0",
+    "time_mean0": "8.185",
+    "time_mean1": "73.391",
+    "cycle_cohens_d": "-14.138"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/flush-reload/imx8mm-a53/rep-1/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/flush-reload/imx8mm-a53/rep-1/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

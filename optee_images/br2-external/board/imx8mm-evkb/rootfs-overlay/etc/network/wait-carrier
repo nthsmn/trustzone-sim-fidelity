@@ -1,0 +1,26 @@
+#!/bin/sh
+# Bring the link up and wait for carrier before DHCP runs.
+#
+# Link negotiation takes a few seconds after the driver attaches the PHY.
+# BusyBox udhcpc gives up after 3 discovers, and BusyBox ifupdown then takes
+# the interface down again. udhcpc_opts cannot be used to change that: it is
+# a Debian ifupdown feature that BusyBox ifupdown does not implement.
+#
+# Always exits 0, so a port without a cable does not fail the boot.
+IFACE="${1:-$IFACE}"
+[ -n "$IFACE" ] || exit 0
+[ "$IFACE" = lo ] && exit 0
+
+ip link set "$IFACE" up 2>/dev/null
+
+i=0
+while [ "$i" -lt 12 ]; do
+	if [ "$(cat "/sys/class/net/$IFACE/carrier" 2>/dev/null)" = "1" ]; then
+		# Give autoneg a moment to settle before DHCP starts.
+		sleep 1
+		exit 0
+	fi
+	sleep 1
+	i=$((i + 1))
+done
+exit 0

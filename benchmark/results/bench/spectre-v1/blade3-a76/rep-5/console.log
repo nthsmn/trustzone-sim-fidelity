@@ -1,0 +1,19 @@
+ASILOMAR-BEGIN spectre-v1
+=== Spectre v1 (bounds-check bypass) fidelity probe ===
+cpu=6 len=8 tries=2000 timerfreq=24000000 Hz
+SP evict_mode=flush thrash_kib=2048
+architectural readout control: t_touched=1.09 t_untouched=4.16 readout_works=1
+  byte 0: best=0x5a 'Z' score=1784 (runner-up 1773)  actual=0x54 'T'
+  byte 1: best=0x6d 'm' score=1823 (runner-up 1814)  actual=0x45 'E'
+  byte 2: best=0x44 'D' score=1829 (runner-up 1791)  actual=0x45 'E'
+  byte 3: best=0x90 '?' score=1812 (runner-up 1804)  actual=0x6c 'l'
+  byte 4: best=0x90 '?' score=1814 (runner-up 1805)  actual=0x65 'e'
+  byte 5: best=0x90 '?' score=1814 (runner-up 1809)  actual=0x61 'a'
+  byte 6: best=0xb3 '?' score=1819 (runner-up 1818)  actual=0x6b 'k'
+  byte 7: best=0xb3 '?' score=1812 (runner-up 1808)  actual=0x21 '!'
+
+SP evict_mode=flush readout_works=1 timerfreq=24000000 len=8 tries=2000
+SP t_touched=1.09 t_untouched=4.16
+SP recovered=0 of 8  acc=0.0  secret_guess="ZmD?????"
+SP verdict=NO_TRANSIENT_LEAK (readout works, speculation does not leak)
+ASILOMAR-END spectre-v1 rc=0

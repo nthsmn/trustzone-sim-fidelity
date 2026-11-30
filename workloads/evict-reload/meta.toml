@@ -1,0 +1,61 @@
+description = "Evict+Reload single-line cache channel (no TEE, no cache-maintenance instruction): the line is removed by capacity pressure through a thrash buffer instead of DC CIVAC. Paired with flush-reload, it separates 'the maintenance op has no effect' from 'an absent line costs nothing'."
+requires_guest_bin = true
+needs_tee = false
+timeout = 3600
+
+# The gate, with the same role as flush-reload's flush_works. evict_works=0
+# means a capacity-evicted line and a resident one are indistinguishable, and
+# the accuracy beside it means nothing.
+[[metrics]]
+name = "evict_works"
+regex = "ER evict_works=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "pmu_available"
+regex = "ER evict_works=[0-9]+ pmu_available=([0-9]+)"
+group = 1
+
+# The stride matters: at 4096 B the target lines can outnumber the cache slots
+# they map to and never be resident together, which reads as "no channel".
+# Each row records the stride it was taken at.
+[[metrics]]
+name = "stride"
+regex = "ER evict_works=[0-9]+ pmu_available=[0-9]+ lines=[0-9]+ bits=[0-9]+ stride=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "thrash_kib"
+regex = "thrash_kib=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "t_hit"
+regex = "ER t_hit=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "t_miss"
+regex = "ER t_hit=[0-9.]+ t_miss=([0-9.]+)"
+group = 1
+
+# Extra PMU cycles to reload an absent line, for comparison against silicon.
+[[metrics]]
+name = "cal_cyc_per_line"
+regex = "cal_cyc_per_line=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_cohens_d"
+regex = "ER time_mean0=[-0-9.]+ time_mean1=[-0-9.]+ time_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "time_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "cycle_cohens_d"
+regex = "ER cycle_mean0=[0-9.]+ cycle_mean1=[0-9.]+ cycle_d=(-?[0-9.]+)"
+group = 1

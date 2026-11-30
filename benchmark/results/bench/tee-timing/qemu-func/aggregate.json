@@ -1,0 +1,72 @@
+{
+  "setup": "qemu-func",
+  "engine": "qemu",
+  "fidelity": "functional",
+  "workload": "tee-timing",
+  "repeat": 3,
+  "ok_count": 3,
+  "ok": true,
+  "wall_seconds_mean": 13.5,
+  "metrics": {
+    "cntfrq_hz": {
+      "mean": 1000000000.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        1000000000.0,
+        1000000000.0,
+        1000000000.0
+      ]
+    },
+    "min_work_90": {
+      "mean": 4096.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        4096.0,
+        4096.0,
+        4096.0
+      ]
+    },
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "slope_ticks_per_iter": {
+      "mean": 2.4187163333333337,
+      "sd": 0.1547846684921417,
+      "n": 3,
+      "values": [
+        2.204016,
+        2.563016,
+        2.489117
+      ]
+    },
+    "tee_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tee_time_works": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 3,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

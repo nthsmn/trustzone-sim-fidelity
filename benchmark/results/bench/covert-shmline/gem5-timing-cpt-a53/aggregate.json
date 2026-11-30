@@ -1,0 +1,244 @@
+{
+  "setup": "gem5-timing-cpt-a53",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "covert-shmline",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 380.5,
+  "metrics": {
+    "ctrl_noinvoke_acc": {
+      "mean": 58.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        58.0
+      ]
+    },
+    "ctrl_outside_acc": {
+      "mean": 53.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        53.0
+      ]
+    },
+    "ctrl_outside_d": {
+      "mean": -0.079,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -0.079
+      ]
+    },
+    "gem5.blocks": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "gem5.br_mis_pred": {
+      "raw": null,
+      "n": 0
+    },
+    "gem5.cores_active": {
+      "mean": 4.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        4.0
+      ]
+    },
+    "gem5.cycles": {
+      "mean": 5749635350.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        5749635350.0
+      ]
+    },
+    "gem5.hostSeconds": {
+      "mean": 376.89,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        376.89
+      ]
+    },
+    "gem5.instructions": {
+      "mean": 374971334.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        374971334.0
+      ]
+    },
+    "gem5.l1d_refill": {
+      "mean": 21306106.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21306106.0
+      ]
+    },
+    "gem5.l1d_tlb_refill": {
+      "mean": 157117.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        157117.0
+      ]
+    },
+    "gem5.l1i_refill": {
+      "mean": 989379.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        989379.0
+      ]
+    },
+    "gem5.l1i_tlb_refill": {
+      "mean": 112780.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        112780.0
+      ]
+    },
+    "gem5.l2_accesses": {
+      "mean": 22259540.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        22259540.0
+      ]
+    },
+    "gem5.l2d_refill": {
+      "mean": 21169459.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21169459.0
+      ]
+    },
+    "gem5.simInsts": {
+      "mean": 374971174.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        374971174.0
+      ]
+    },
+    "gem5.simSeconds": {
+      "mean": 1.437409,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.437409
+      ]
+    },
+    "gem5.simTicks": {
+      "mean": 1437408837500.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1437408837500.0
+      ]
+    },
+    "gem5.stats": {
+      "raw": "ok",
+      "n": 0
+    },
+    "l1_cohens_d": {
+      "mean": -3.621,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -3.621
+      ]
+    },
+    "l1_heldout_acc": {
+      "mean": 98.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        98.0
+      ]
+    },
+    "nprobe": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "probe_offset": {
+      "mean": 32768.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        32768.0
+      ]
+    },
+    "refill_cohens_d": {
+      "mean": -22.811,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -22.811
+      ]
+    },
+    "refill_heldout_acc": {
+      "mean": 96.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        96.0
+      ]
+    },
+    "stride": {
+      "mean": 64.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        64.0
+      ]
+    },
+    "t_touched": {
+      "mean": 9.955,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        9.955
+      ]
+    },
+    "t_untouched": {
+      "mean": 93.75,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        93.75
+      ]
+    },
+    "time_cohens_d": {
+      "mean": -29.301,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        -29.301
+      ]
+    },
+    "time_heldout_acc": {
+      "mean": 100.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        100.0
+      ]
+    }
+  }
+}

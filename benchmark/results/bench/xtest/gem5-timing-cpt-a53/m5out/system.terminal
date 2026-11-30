@@ -1,0 +1,264 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN xtest
+PMU pmu_available=0   (pmustat not in rootfs — running xtest bare)
+Run test suite with level=0
+
+TEE test application started over default TEE instance
+######################################################
+#
+# regression+pkcs11
+#
+######################################################
+ 
+* regression_1001 Core self tests
+o regression_1001.1 Core self tests
+  regression_1001.1 OK
+o regression_1001.2 Core dt_driver self tests
+  regression_1001.2 OK
+o regression_1001.3 Core transfer list self tests
+Transfer List tests not supported, skipping
+  regression_1001.3 OK
+  regression_1001 OK
+ 
+* regression_1002 PTA parameters
+  regression_1002 OK
+ 
+* regression_1003 Core internal read/write mutex
+    Number of parallel threads: 6 (2 writers and 4 readers)
+    Max read concurrency: 2
+    Max read waiters: 1
+    Mean read concurrency: 1.3625
+    Mean read waiting: 1
+  regression_1003 OK
+ 
+* regression_1004 Test User Crypt TA
+o regression_1004.1 AES encrypt
+  regression_1004.1 OK
+o regression_1004.2 AES decrypt
+  regression_1004.2 OK
+o regression_1004.3 SHA-256 test, 3 bytes input
+  regression_1004.3 OK
+o regression_1004.4 AES-256 ECB encrypt (32B, fixed key)
+  regression_1004.4 OK
+o regression_1004.5 AES-256 ECB decrypt (32B, fixed key)
+  regression_1004.5 OK
+  regression_1004 OK
+ 
+* regression_1005 Many sessions
+  regression_1005 OK
+ 
+* regression_1006 Test Basic OS features
+  regression_1006 OK
+ 
+* regression_1007 Test Panic
+  regression_1007 OK
+ 
+* regression_1008 TEE internal client API
+o regression_1008.1 Invoke command
+  regression_1008.1 OK
+o regression_1008.2 Invoke command with timeout
+  regression_1008.2 OK
+o regression_1008.3 Create session fail
+n = 0
+  regression_1008.3 OK
+o regression_1008.4 Load corrupt TA
+  regression_1008.4 OK
+  regression_1008 OK
+ 
+* regression_1009 TEE Wait
+o regression_1009.1 TEE Wait 0.1s
+  regression_1009.1 OK
+o regression_1009.2 TEE Wait 0.5s
+  regression_1009.2 OK
+o regression_1009.3 TEE Wait 2s cancel
+[   10.464320] OF: /watchdog@1c0f0000: could not find phandle 14
+[   10.464320] OF: /watchdog@1c0f0000: could not find phandle 14
+[   10.464435] OF: /rtc@1c170000: could not find phandle 13
+[   10.464435] OF: /rtc@1c170000: could not find phandle 13
+[   10.464544] amba 1c060000.kmi: deferred probe pending: (reason unknown)
+[   10.464544] amba 1c060000.kmi: deferred probe pending: (reason unknown)
+[   10.464650] amba 1c070000.kmi: deferred probe pending: (reason unknown)
+[   10.464650] amba 1c070000.kmi: deferred probe pending: (reason unknown)
+[   10.464745] amba 1c0f0000.watchdog: deferred probe pending: (reason unknown)
+[   10.464745] amba 1c0f0000.watchdog: deferred probe pending: (reason unknown)
+[   10.464845] amba 1c170000.rtc: deferred probe pending: (reason unknown)
+[   10.464845] amba 1c170000.rtc: deferred probe pending: (reason unknown)
+[   10.464940] amba 2a490000.watchdog: deferred probe pending: (reason unknown)
+[   10.464940] amba 2a490000.watchdog: deferred probe pending: (reason unknown)
+[   10.465040] amba 2b060000.watchdog: deferred probe pending: (reason unknown)
+[   10.465040] amba 2b060000.watchdog: deferred probe pending: (reason unknown)
+  regression_1009.3 OK
+o regression_1009.4 TEE Wait 2s
+  regression_1009.4 OK
+  regression_1009 OK
+ 
+* regression_1010 Invalid memory access
+o regression_1010.1 Invalid memory access 1
+  regression_1010.1 OK
+o regression_1010.2 Invalid memory access 2
+  regression_1010.2 OK
+o regression_1010.3 Invalid memory access 3
+  regression_1010.3 OK
+o regression_1010.4 Invalid memory access 4
+  regression_1010.4 OK
+o regression_1010.5 Invalid memory access 5
+  regression_1010.5 OK
+o regression_1010.6 Invalid memory access 6
+  regression_1010.6 OK
+o regression_1010.7 Invalid memory access 7
+  regression_1010.7 OK
+o regression_1010.8 Invalid memory access 1 with 1024 bytes memref
+  regression_1010.8 OK
+o regression_1010.9 Invalid memory access 2 with 1024 bytes memref
+  regression_1010.9 OK
+o regression_1010.10 Invalid memory access 3 with 1024 bytes memref
+  regression_1010.10 OK
+o regression_1010.11 Invalid memory access 4 with 1024 bytes memref
+  regression_1010.11 OK
+o regression_1010.12 Invalid memory access 5 with 1024 bytes memref
+  regression_1010.12 OK
+o regression_1010.13 Invalid memory access 1 with 65536 bytes memref
+  regression_1010.13 OK
+o regression_1010.14 Invalid memory access 2 with 65536 bytes memref
+  regression_1010.14 OK
+o regression_1010.15 Invalid memory access 3 with 65536 bytes memref
+  regression_1010.15 OK
+o regression_1010.16 Invalid memory access 4 with 65536 bytes memref
+  regression_1010.16 OK
+o regression_1010.17 Invalid memory access 5 with 65536 bytes memref
+  regression_1010.17 OK
+  regression_1010 OK
+ 
+* regression_1011 Test TA-to-TA features with User Crypt TA
+o regression_1011.1 TA-to-TA via non-secure shared memory
+o regression_1011.1.1 AES encrypt
+  regression_1011.1.1 OK
+o regression_1011.1.2 AES decrypt
+  regression_1011.1.2 OK
+o regression_1011.1.3 SHA-256 test, 3 bytes input
+  regression_1011.1.3 OK
+o regression_1011.1.4 AES-256 ECB encrypt (32B, fixed key)
+  regression_1011.1.4 OK
+o regression_1011.1.5 AES-256 ECB decrypt (32B, fixed key)
+  regression_1011.1.5 OK
+  regression_1011.1 OK
+o regression_1011.2 TA-to-TA via TA private memory
+o regression_1011.2.1 AES encrypt
+  regression_1011.2.1 OK
+o regression_1011.2.2 AES decrypt
+/work/src/optee/out-br/build/optee_test_ext-1.0/host/xtest/regression_1000.c:149: TEEC_InvokeCommand(cs->session, cs-> cmd_id_aes256ecb_decrypt, &op, &ret_orig) has an unexpected value: 0xffff000c = TEEC_ERROR_OUT_OF_MEMORY, expected 0x0 = TEEC_SUCCESS
+/work/src/optee/out-br/build/optee_test_ext-1.0/host/xtest/regression_1000.c:156: memcmp(crypt_in, out, sizeof(crypt_in)) has an unexpected value: 0x1, expected 0x0
+crypt_in:
+  16:11:00:00 00:00:00:00 00:00:00:00 00:00:00:3C  ...............<
+out:
+  00:00:00:00 00:00:00:00 00:00:00:00 00:00:00:00  ................
+  regression_1011.2.2 FAILED
+o regression_1011.2.3 SHA-256 test, 3 bytes input
+/work/src/optee/out-br/build/optee_test_ext-1.0/host/xtest/regression_1000.c:186: TEEC_InvokeCommand(cs->session, cs-> cmd_id_sha256, &op, &ret_orig) has an unexpected value: 0xffff000c = TEEC_ERROR_OUT_OF_MEMORY, expected 0x0 = TEEC_SUCCESS
+/work/src/optee/out-br/build/optee_test_ext-1.0/host/xtest/regression_1000.c:193: memcmp(sha256_out, out, sizeof(sha256_out)) has an unexpected value: 0x1, expected 0x0
+sha256_out:
+  BA:78:16:BF 8F:01:CF:EA 41:41:40:DE 5D:AE:22:23  .x......AA@.]."#
+  B0:03:61:A3 96:17:7A:9C B4:10:FF:61 F2:00:15:AD  ..a...z....a....
+out:
+  00:00:00:00 00:00:00:00 00:00:00:00 00:00:00:00  ................
+  00:00:00:00 00:00:00:00 00:00:00:00 00:00:00:00  ................
+  regression_1011.2.3 FAILED
+o regression_1011.2.4 AES-256 ECB encrypt (32B, fixed key)
+  regression_1011.2.4 OK
+o regression_1011.2.5 AES-256 ECB decrypt (32B, fixed key)
+  regression_1011.2.5 OK
+  regression_1011.2 FAILED
+  regression_1011 FAILED
+ 
+* regression_1012 Test Single Instance Multi Session features with SIMS TA
+o regression_1012.1 Single Instance Multi Session
+  regression_1012.1 OK
+  regression_1012 OK
+ 
+* regression_1013 Test concurrency with concurrent TA
+o regression_1013.1 Using small concurrency TA
+o regression_1013.1.1 Busy loop repeat 10000
+  regression_1013.1.1 OK
+o regression_1013.1.2 SHA-256 loop repeat 1000
+  regression_1013.1.2 OK
+o regression_1013.1.3 Busy loop repeat 10000
+  regression_1013.1.3 OK
+o regression_1013.1.4 SHA-256 loop repeat 1000
+  regression_1013.1.4 OK
+o regression_1013.1.5 Busy loop repeat 10000
+  regression_1013.1.5 OK
+o regression_1013.1.6 SHA-256 loop repeat 1000
+  regression_1013.1.6 OK
+o regression_1013.1.7 Busy loop repeat 10000
+  regression_1013.1.7 OK
+o regression_1013.1.8 SHA-256 loop repeat 1000
+  regression_1013.1.8 OK
+o regression_1013.1.9 Busy loop repeat 10000
+  regression_1013.1.9 OK
+o regression_1013.1.10 SHA-256 loop repeat 1000
+  regression_1013.1.10 OK
+o regression_1013.1.11 Busy loop repeat 10000
+  regression_1013.1.11 OK
+o regression_1013.1.12 SHA-256 loop repeat 1000
+  regression_1013.1.12 OK
+o regression_1013.1.13 Busy loop repeat 10000
+  regression_1013.1.13 OK
+o regression_1013.1.14 SHA-256 loop repeat 1000
+  regression_1013.1.14 OK
+o regression_1013.1.15 Busy loop repeat 10000
+  regression_1013.1.15 OK
+o regression_1013.1.16 SHA-256 loop repeat 1000
+  regression_1013.1.16 OK
+o regression_1013.1.17 Busy loop repeat 10000
+  regression_1013.1.17 OK
+o regression_1013.1.18 SHA-256 loop repeat 1000
+  regression_1013.1.18 OK
+o regression_1013.1.19 Busy loop repeat 10000
+  regression_1013.1.19 OK
+o regression_1013.1.20 SHA-256 loop repeat 1000
+  regression_1013.1.20 OK
+o regression_1013.1.21 Busy loop repeat 10000
+  regression_1013.1.21 OK
+o regression_1013.1.22 SHA-256 loop repeat 1000
+  regression_1013.1.22 OK
+o regression_1013.1.23 Busy loop repeat 10000
+  regression_1013.1.23 OK
+o regression_1013.1.24 SHA-256 loop repeat 1000
+  regression_1013.1.24 OK
+    Number of parallel threads: 3
+    Mean concurrency: 2
+  regression_1013.1 OK
+o regression_1013.2 Using large concurrency TA
+o regression_1013.2.1 Busy loop repeat 10000
+  regression_1013.2.1 OK
+o regression_1013.2.2 SHA-256 loop repeat 1000
+  regression_1013.2.2 OK
+o regression_1013.2.3 Busy loop repeat 10000
+  regression_1013.2.3 OK
+o regression_1013.2.4 SHA-256 loop repeat 1000
+  regression_1013.2.4 OK
+o regression_1013.2.5 Busy loop repeat 10000
+  regression_1013.2.5 OK
+o regression_1013.2.6 SHA-256 loop repeat 1000
+  regression_1013.2.6 OK
+o regression_1013.2.7 Busy loop repeat 10000
+  regression_1013.2.7 OK
+o regression_1013.2.8 SHA-256 loop repeat 1000
+  regression_1013.2.8 OK
+o regression_1013.2.9 Busy loop repeat 10000
+  regression_1013.2.9 OK
+o regression_1013.2.10 SHA-256 loop repeat 1000
+  regression_1013.2.10 OK
+o regression_1013.2.11 Busy loop repeat 10000
+  regression_1013.2.11 OK
+o regression_1013.2.12 SHA-256 loop repeat 1000
+  regression_1013.2.12 OK
+o regression_1013.2.13 Busy loop repeat 10000
+  regression_1013.2.13 OK
+o regression_1013.2.14 SHA-256 loop repeat 1000
+  regression_1013.2.14 OK
+o regression_1013.2.15 Busy loop repeat 10000
+  regression_1013.2.15 OK
+o regression_1013.2.16 SHA-256 loop repeat 1000
+  regression_1013.2.16 OK
+o regression_1013.2.17 Busy loop repeat 10000

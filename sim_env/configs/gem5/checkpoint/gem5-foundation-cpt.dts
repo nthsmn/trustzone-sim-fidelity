@@ -1,0 +1,398 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	interrupt-parent = <0x01>;
+	compatible = "arm,vexpress";
+	model = "V2P-CA15";
+	arm,hbi = <0x00>;
+	arm,vexpress,site = <0x0f>;
+
+	aliases {
+		serial0 = "/uart@1c090000";
+		serial1 = "/uart@1c0a0000";
+		serial2 = "/uart@1c0b0000";
+		serial3 = "/uart@1c0c0000";
+	};
+
+	chosen {
+		bootargs = "console=ttyAMA0 earlycon=pl011,0x1c090000 keep_bootcon";
+		linux,initrd-start = <0x0 0x88000000>;
+		linux,initrd-end = <0x0 0x8e000000>;
+		stdout-path = "/uart@1c090000";
+	};
+
+	firmware {
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		optee_shm@83000000 {
+			reg = <0x0 0x83000000 0x0 0x200000>;
+			no-map;
+		};
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x00 0x80000000 0x00 0x80000000>;
+	};
+
+	interrupt-controller {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <0x03>;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		interrupt-controller;
+		redistributor-stride = <0x00 0x20000>;
+		reg = <0x00 0x2f000000 0x00 0x10000 0x00 0x2f100000 0x00 0x2000000>;
+		interrupts = <0x01 0x09 0x04>;
+		phandle = <0x01>;
+	};
+
+	pci {
+		compatible = "pci-host-ecam-generic";
+		device_type = "pci";
+		#address-cells = <0x03>;
+		#size-cells = <0x02>;
+		#interrupt-cells = <0x01>;
+		reg = <0x00 0x40000000 0x00 0x10000000>;
+		ranges = <0x1000000 0x00 0x00 0x00 0x50000000 0x00 0x10000 0x2000000 0x00 0x00 0x40 0x00 0x00 0x40000000>;
+		interrupt-map = <0x00 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x44 0x01 0x800 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x45 0x01 0x1000 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x46 0x01 0x1800 0x00 0x00 0x00 0x01 0x00 0x00 0x00 0x47 0x01>;
+		interrupt-map-mask = <0x1800 0x00 0x00 0x00>;
+		dma-coherent;
+	};
+
+	sram@2e000000 {
+		compatible = "mmio-sram";
+		reg = <0x00 0x2e000000 0x00 0x8000>;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges = <0x00 0x00 0x00 0x2e000000 0x00 0x8000>;
+	};
+
+	sysreg@1c010000 {
+		compatible = "arm,vexpress-sysreg";
+		reg = <0x00 0x1c010000 0x00 0x1000>;
+		gpio-controller;
+		#gpio-cells = <0x02>;
+		phandle = <0x02>;
+	};
+
+	mcc {
+		compatible = "arm,vexpress,config-bus";
+		arm,vexpress,site = <0x00>;
+		arm,vexpress,config-bridge = <0x02>;
+
+		osc@3 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x00>;
+			#clock-cells = <0x00>;
+			freq-range = <0x17d7840 0x3938700>;
+			clock-output-names = "oscclk3";
+			phandle = <0x03>;
+		};
+
+		osc@4 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x01>;
+			#clock-cells = <0x00>;
+			freq-range = <0x16a6570 0x3c8eee0>;
+			clock-output-names = "oscclk4";
+			phandle = <0x04>;
+		};
+
+		osc@5 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x02>;
+			#clock-cells = <0x00>;
+			freq-range = <0x16e3600 0x16e3600>;
+			clock-output-names = "oscclk5";
+			phandle = <0x05>;
+		};
+
+		osc@6 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x04>;
+			#clock-cells = <0x00>;
+			freq-range = <0x1e8480 0xdb58580>;
+			clock-output-names = "oscclk6";
+			phandle = <0x06>;
+		};
+	};
+
+	dcc {
+		compatible = "arm,vexpress,config-bus";
+		arm,vexpress,config-bridge = <0x02>;
+
+		osc@7 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x00>;
+			#clock-cells = <0x00>;
+			freq-range = <0x1312d00 0x3938700>;
+			clock-output-names = "oscclk7";
+			phandle = <0x07>;
+		};
+
+		osc@8 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x04>;
+			#clock-cells = <0x00>;
+			freq-range = <0x1312d00 0x2625a00>;
+			clock-output-names = "oscclk8";
+			phandle = <0x08>;
+		};
+
+		osc@9 {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x05>;
+			#clock-cells = <0x00>;
+			freq-range = <0x16a8c80 0x9d5b340>;
+			clock-output-names = "oscclk9";
+			phandle = <0x09>;
+		};
+
+		osc@a {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x06>;
+			#clock-cells = <0x00>;
+			freq-range = <0x1312d00 0x2faf080>;
+			clock-output-names = "oscclk10";
+			phandle = <0x0a>;
+		};
+
+		osc@b {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x07>;
+			#clock-cells = <0x00>;
+			freq-range = <0x1312d00 0x3938700>;
+			clock-output-names = "oscclk11";
+			phandle = <0x0b>;
+		};
+
+		osc@c {
+			compatible = "arm,vexpress-osc";
+			clock-frequency = <24000000>;
+			arm,vexpress-sysreg,func = <0x01 0x08>;
+			#clock-cells = <0x00>;
+			freq-range = <0x2625a00 0x2625a00>;
+			clock-output-names = "oscclk12";
+			phandle = <0x0c>;
+		};
+	};
+
+	watchdog@2a490000 {
+		reg = <0x00 0x2a490000 0x00 0x1000>;
+		interrupts = <0x00 0x18 0x04>;
+		compatible = "arm,sp805\0arm,primecell";
+		clocks = <0x0d>;
+		clock-names = "wdogclk";
+	};
+
+	timer {
+		compatible = "arm,cortex-a15-timer\0arm,armv7-timer\0arm,armv8-timer";
+		interrupts = <0x01 0x0d 0x08 0x01 0x0e 0x08 0x01 0x0b 0x08 0x01 0x0a 0x08 0x01 0x0c 0x08>;
+	};
+
+	/* Performance Monitor Unit, backed by gem5's ArmPMU when cpt_switch_fs.py
+	 * runs with GEM5_WITH_PMU=1. PPI 7 = INTID 23, gem5's default
+	 * --pmu-ppi-number. Lets the guest armv8-pmu driver bind so workloads can
+	 * count cache refills with perf_event_open. */
+	pmu {
+		compatible = "arm,armv8-pmuv3";
+		interrupts = <0x01 0x07 0x04>;
+	};
+
+	timer@2a810000 {
+		reg = <0x00 0x2a810000 0x00 0x1000>;
+		compatible = "arm,armv7-timer-mem";
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		frame@2a820000 {
+			frame-number = <0x00>;
+			interrupts = <0x00 0x19 0x04 0x00 0x65 0x04>;
+			reg = <0x00 0x2a820000 0x00 0x1000>;
+		};
+
+		frame@2a830000 {
+			frame-number = <0x01>;
+			interrupts = <0x00 0x1a 0x04 0x00 0x66 0x04>;
+			reg = <0x00 0x2a830000 0x00 0x1000>;
+		};
+	};
+
+	watchdog@2b060000 {
+		reg = <0x00 0x2b060000 0x00 0x1000>;
+		interrupts = <0x00 0x62 0x04>;
+		compatible = "arm,sp805\0arm,primecell";
+		clocks = <0x0b>;
+		clock-names = "wdogclk";
+	};
+
+	uart@1c090000 {
+		reg = <0x00 0x1c090000 0x00 0x1000>;
+		interrupts = <0x00 0x05 0x04>;
+		compatible = "arm,pl011\0arm,primecell";
+		clocks = <0x05 0x0a>;
+		clock-names = "uartclk\0apb_pclk";
+	};
+
+	uart@1c0a0000 {
+		reg = <0x00 0x1c0a0000 0x00 0x1000>;
+		interrupts = <0x00 0x06 0x04>;
+		compatible = "arm,pl011\0arm,primecell";
+		clocks = <0x05 0x0a>;
+		clock-names = "uartclk\0apb_pclk";
+	};
+
+	uart@1c0b0000 {
+		reg = <0x00 0x1c0b0000 0x00 0x1000>;
+		interrupts = <0x00 0x07 0x04>;
+		compatible = "arm,pl011\0arm,primecell";
+		clocks = <0x05 0x0a>;
+		clock-names = "uartclk\0apb_pclk";
+	};
+
+	uart@1c0c0000 {
+		reg = <0x00 0x1c0c0000 0x00 0x1000>;
+		interrupts = <0x00 0x08 0x04>;
+		compatible = "arm,pl011\0arm,primecell";
+		clocks = <0x05 0x0a>;
+		clock-names = "uartclk\0apb_pclk";
+	};
+
+	kmi@1c060000 {
+		reg = <0x00 0x1c060000 0x00 0x1000>;
+		interrupts = <0x00 0x0c 0x04>;
+		compatible = "arm,pl050\0arm,primecell";
+		clocks = <0x0d>;
+	};
+
+	kmi@1c070000 {
+		reg = <0x00 0x1c070000 0x00 0x1000>;
+		interrupts = <0x00 0x0d 0x04>;
+		compatible = "arm,pl050\0arm,primecell";
+		clocks = <0x0d>;
+	};
+
+	watchdog@1c0f0000 {
+		reg = <0x00 0x1c0f0000 0x00 0x1000>;
+		interrupts = <0x00 0x00 0x04>;
+		compatible = "arm,sp805\0arm,primecell";
+		clocks = <0x0e 0x0a>;
+		clock-names = "wdogclk\0apb_pclk";
+	};
+
+	rtc@1c170000 {
+		reg = <0x00 0x1c170000 0x00 0x1000>;
+		interrupts = <0x00 0x04 0x04>;
+		compatible = "arm,pl031\0arm,primecell";
+		clocks = <0x0d>;
+		clock-names = "apb_pclk";
+	};
+
+	gem5_energy_ctrl@10000000 {
+		reg = <0x00 0x10000000 0x00 0x1000>;
+		compatible = "arm,gem5-energy-ctrl";
+	};
+
+	virtio@1c130000 {
+		reg = <0x00 0x1c130000 0x00 0x1000>;
+		interrupts = <0x00 0x2a 0x04>;
+		compatible = "virtio,mmio";
+	};
+
+	virtio@1c140000 {
+		reg = <0x00 0x1c140000 0x00 0x1000>;
+		interrupts = <0x00 0x2b 0x04>;
+		compatible = "virtio,mmio";
+	};
+
+	psci {
+		compatible = "arm,psci-1.0\0arm,psci-0.2\0arm,psci";
+		method = "smc";
+		cpu_suspend = <0xc4000001>;
+		cpu_off = <0x84000002>;
+		cpu_on = <0xc4000003>;
+		sys_poweroff = <0x84000008>;
+		sys_reset = <0x84000009>;
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu-map {
+			cluster0 {
+				core0 {
+					cpu = <0x0f>;
+				};
+				core1 {
+					cpu = <0x10>;
+				};
+				core2 {
+					cpu = <0x11>;
+				};
+				core3 {
+					cpu = <0x12>;
+				};
+			};
+		};
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "gem5,arm-cpu";
+			reg = <0x00>;
+			enable-method = "psci";
+			clock-frequency = <0xee6b27ff>;
+			phandle = <0x0f>;
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "gem5,arm-cpu";
+			reg = <0x01>;
+			enable-method = "psci";
+			clock-frequency = <0xee6b27ff>;
+			phandle = <0x10>;
+		};
+
+		cpu@2 {
+			device_type = "cpu";
+			compatible = "gem5,arm-cpu";
+			reg = <0x02>;
+			enable-method = "psci";
+			clock-frequency = <0xee6b27ff>;
+			phandle = <0x11>;
+		};
+
+		cpu@3 {
+			device_type = "cpu";
+			compatible = "gem5,arm-cpu";
+			reg = <0x03>;
+			enable-method = "psci";
+			clock-frequency = <0xee6b27ff>;
+			phandle = <0x12>;
+		};
+	};
+};

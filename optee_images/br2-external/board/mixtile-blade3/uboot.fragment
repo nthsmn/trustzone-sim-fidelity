@@ -1,0 +1,8 @@
+# mkeficapsule (host tool for UEFI capsule updates) needs a host gnutls with
+# PKCS#11 support, which buildroot's host-gnutls does not provide. The image
+# does not use capsule updates.
+# CONFIG_TOOLS_MKEFICAPSULE is not set
+
+# Console at 115200 instead of the RK3588 default of 1500000, which is
+# unreliable over the unshielded flying leads of a USB-serial cable.
+CONFIG_BAUDRATE=115200

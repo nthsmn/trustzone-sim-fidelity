@@ -1,0 +1,4 @@
+label optee-mixtile-blade3
+  kernel /boot/Image
+  devicetree /boot/rockchip/rk3588-mixtile-blade3.dtb
+  append root=PARTUUID=%PARTUUID% rootwait rw console=ttyS2,115200 net.ifnames=0 biosdevname=0

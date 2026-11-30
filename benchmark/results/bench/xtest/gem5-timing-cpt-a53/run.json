@@ -1,0 +1,35 @@
+{
+  "setup": "gem5-timing-cpt-a53",
+  "engine": "gem5",
+  "fidelity": "timing-approx",
+  "workload": "xtest",
+  "ok": false,
+  "wall_seconds": 14701.0,
+  "driver_rc": 124,
+  "metrics": {
+    "xtest_subtests": null,
+    "xtest_failed": null,
+    "pmu_available": "0",
+    "pmu_cycles": null,
+    "pmu_instructions": null,
+    "pmu_l1d_refill": null,
+    "pmu_l1i_refill": null,
+    "pmu_l2d_refill": null,
+    "pmu_br_mis_pred": null,
+    "pmu_l1d_tlb_refill": null,
+    "pmu_l1i_tlb_refill": null,
+    "gem5.stats": null
+  },
+  "spawn_cmd": "GEM5_DIR=/work/src/gem5 OPTEE_DIR=/work/src/optee M5_PATH=/work/build/gem5-cpt TFA_INITRD=/work/build/gem5-cpt/rootfs-cpt.cpio GEM5_CACHE_PROFILE=a53 GEM5_WITH_PMU=1 /work/src/gem5/build/ARM/gem5.opt -d /work/results/bench/xtest/gem5-timing-cpt-a53/m5out /work/configs/gem5/checkpoint/cpt_switch_fs.py --workload ArmTrustedFirmware --machine-type VExpress_GEM5_Foundation --num-cores 4 --mem-size 2GiB --restore /work/build/gem5-cpt/m5out-a53/cpt.4249090665750 --readfile /work/results/bench/xtest/gem5-timing-cpt-a53/run.effective.sh ",
+  "info": {
+    "gem5_bin": "/work/src/gem5/build/ARM/gem5.opt",
+    "m5out": "/work/results/bench/xtest/gem5-timing-cpt-a53/m5out",
+    "cpu": "timing",
+    "switched": false,
+    "cache_profile": "a53",
+    "l2_rp": "(profile default)",
+    "terminal": "/work/results/bench/xtest/gem5-timing-cpt-a53/m5out/system.terminal",
+    "restored_from": "/work/build/gem5-cpt/m5out-a53/cpt.4249090665750",
+    "readfile": "/work/results/bench/xtest/gem5-timing-cpt-a53/run.effective.sh"
+  }
+}

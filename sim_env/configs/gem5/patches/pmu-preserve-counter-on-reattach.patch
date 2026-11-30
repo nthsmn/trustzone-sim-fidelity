@@ -1,0 +1,42 @@
+ArmPMU: keep a running counter's value when it is re-attached.
+
+CounterState::attach() zeroes `value` whenever `resetValue` is false, which is
+the normal state of a counter that is counting. A world switch makes firmware
+disable and re-enable the counters (detach, then attach) without the guest
+rewriting PMEVCNTR<n>, so a live counter is zeroed. Linux's
+armpmu_event_update then computes
+    delta = (new_raw_count - prev_raw_count) & max_period
+with prev_raw_count = 0x80000000 (armpmu_event_set_period preloads half the
+range) and a counter that now reads 0, so perf adds 2^31 to the event total on
+every re-attach. Guest measurements that enter the secure world (an OP-TEE
+SMC) are inflated by a multiple of 2^31; workloads that stay in the normal
+world are unaffected.
+
+Architecturally, PMEVCNTR<n>_EL0 retains its value when the counter is
+disabled through PMCNTENCLR; only an explicit write or PMCR.P clears it.
+
+Fix: do not clear the counter on re-attach. The resetValue / first-delta logic
+in CounterState::add() already handles a reprogrammed counter, because the
+guest writes the counter value before enabling it.
+
+--- a/src/arch/arm/pmu.cc
++++ b/src/arch/arm/pmu.cc
+@@ -603,10 +603,14 @@
+ void
+ PMU::CounterState::attach(const std::shared_ptr<PMUEvent> &event)
+ {
+-    if (!resetValue) {
+-      value = 0;
+-      resetValue = true;
+-    }
++    /*
++     * asilomar: do NOT zero the counter on re-attach. On ARMv8 a disabled
++     * PMEVCNTR<n> keeps its value, and firmware disables/re-enables counters
++     * across a secure-world switch. Zeroing a live counter makes the guest's
++     * next delta come out as exactly 2^31 (perf preloads prev_count to half
++     * range), corrupting every TEE measurement by one 2^31 per world switch.
++     * add()'s resetValue path already covers a genuine reprogram.
++     */
+     sourceEvent = event;
+     sourceEvent->attachEvent(this);
+ }

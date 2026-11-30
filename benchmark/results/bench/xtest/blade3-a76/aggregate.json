@@ -1,0 +1,100 @@
+{
+  "setup": "blade3-a76",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "xtest",
+  "repeat": 1,
+  "ok_count": 1,
+  "ok": true,
+  "wall_seconds_mean": 2252.1,
+  "metrics": {
+    "pmu_available": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        1.0
+      ]
+    },
+    "pmu_br_mis_pred": {
+      "mean": 21693846.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        21693846.0
+      ]
+    },
+    "pmu_cycles": {
+      "mean": 3643386936.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        3643386936.0
+      ]
+    },
+    "pmu_instructions": {
+      "mean": 2862991850.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        2862991850.0
+      ]
+    },
+    "pmu_l1d_refill": {
+      "mean": 25093477.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        25093477.0
+      ]
+    },
+    "pmu_l1d_tlb_refill": {
+      "mean": 25378707.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        25378707.0
+      ]
+    },
+    "pmu_l1i_refill": {
+      "mean": 218898625.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        218898625.0
+      ]
+    },
+    "pmu_l1i_tlb_refill": {
+      "mean": 7781914.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        7781914.0
+      ]
+    },
+    "pmu_l2d_refill": {
+      "mean": 33364206.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        33364206.0
+      ]
+    },
+    "xtest_failed": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        0.0
+      ]
+    },
+    "xtest_subtests": {
+      "mean": 35558.0,
+      "sd": 0.0,
+      "n": 1,
+      "values": [
+        35558.0
+      ]
+    }
+  }
+}

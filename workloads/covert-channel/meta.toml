@@ -1,0 +1,62 @@
+description = "Prime+Count cross-world covert channel: the receiver recovers bits sent by the secure-world TA from L2 evictions (refill count and probe time)."
+requires_guest_bin = true   # execs a receiver staged into the guest rootfs
+needs_tee = true
+timeout = 14400
+
+# The receiver prints "COVERT key=value" summary lines. pmu_available=0 means
+# the platform has no cache-refill PMU (functional model), so only the timing
+# statistic is available.
+[[metrics]]
+name = "pmu_available"
+regex = "COVERT pmu_available=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "refill_cohens_d"
+regex = "refill_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "refill_heldout_acc"
+regex = "refill_acc=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_cohens_d"
+regex = "time_d=(-?[0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "time_heldout_acc"
+regex = "time_acc=([0-9.]+)"
+group = 1
+
+# Mean L2D refills per transmitted bit, and the bandwidth.
+[[metrics]]
+name = "refill_mean0"
+regex = "refill_mean0=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "refill_mean1"
+regex = "refill_mean1=([0-9.]+)"
+group = 1
+
+[[metrics]]
+name = "throughput_bps"
+regex = "throughput_bps=([0-9.]+)"
+group = 1
+
+# Decode polarity, learned on the calibration half. 1 is the expected direction
+# (bit 0's larger footprint gives more refills and a slower probe); 0 means the
+# channel is inverted. An accuracy near 50 % does not depend on it, but an
+# accuracy well above 50 % with polarity 0 is an inverted channel.
+[[metrics]]
+name = "refill_polarity"
+regex = "COVERT refill_polarity=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "time_polarity"
+regex = "COVERT refill_polarity=[0-9]+ time_polarity=([0-9]+)"
+group = 1

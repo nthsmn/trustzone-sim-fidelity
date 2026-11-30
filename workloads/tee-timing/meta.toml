@@ -1,0 +1,48 @@
+description = "Secure-world timing channel through an OP-TEE invoke: a TA compares a guess against a secret in non-constant time and always returns TEE_SUCCESS, so only the duration of the invoke leaks. The leak is architectural, not microarchitectural, which makes this the positive control for the cache channels."
+requires_guest_bin = true
+# requires_guest_ta is declarative: the harness does not enforce it. The TA
+# (7c9d1e55-...) is staged by the rootfs injectors; if it is missing the run
+# ends with tee_available=0 and a non-zero rc.
+requires_guest_ta = true
+needs_tee = true
+timeout = 7200
+
+# Gates. tee_time_works uses a spin command that does not depend on the secret,
+# so a dead clock cannot be mistaken for a dead channel.
+[[metrics]]
+name = "tee_available"
+regex = "TT tee_available=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "tee_time_works"
+regex = "TT tee_available=[0-9]+ pmu_available=[0-9]+ tee_time_works=([0-9]+)"
+group = 1
+
+[[metrics]]
+name = "pmu_available"
+regex = "TT tee_available=[0-9]+ pmu_available=([0-9]+)"
+group = 1
+
+# Normal-world timer ticks per secure-world iteration: how steeply secure work
+# shows in the observed invoke time. May be negative on a noisy platform.
+[[metrics]]
+name = "slope_ticks_per_iter"
+regex = "TT slope_ticks_per_iter=(-?[0-9.]+)"
+group = 1
+
+# The headline: the smallest secret-dependent secure-world workload the normal
+# world can still resolve through an invoke at >= 90 % held-out accuracy.
+# Lower means a quieter attack succeeds. 0 means no swept level reached 90 %.
+[[metrics]]
+name = "min_work_90"
+regex = "TT min_work_90=([0-9]+)"
+group = 1
+
+# CNTFRQ is needed to compare slope_ticks_per_iter across platforms: the slope
+# is in architectural timer ticks, and CNTFRQ ranges from 8 MHz to 1 GHz across
+# the platforms. Normalise with ns/iter = slope / CNTFRQ * 1e9.
+[[metrics]]
+name = "cntfrq_hz"
+regex = "TT tee_available=[0-9]+ pmu_available=[0-9]+ tee_time_works=[0-9]+ secret_len=[0-9]+ cntfrq=([0-9]+)"
+group = 1

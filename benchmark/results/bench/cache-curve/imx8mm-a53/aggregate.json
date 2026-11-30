@@ -1,0 +1,84 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "cache-curve",
+  "repeat": 5,
+  "ok_count": 5,
+  "ok": true,
+  "wall_seconds_mean": 1.1,
+  "metrics": {
+    "dense_fastest": {
+      "mean": 0.016,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        0.016,
+        0.016,
+        0.016,
+        0.016,
+        0.016
+      ]
+    },
+    "dense_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dense_ratio": {
+      "mean": 70.188,
+      "sd": 1.304674672092629,
+      "n": 5,
+      "values": [
+        72.09,
+        71.44,
+        69.13,
+        69.07,
+        69.21
+      ]
+    },
+    "dense_slowest": {
+      "mean": 1.1251,
+      "sd": 0.02089382683952367,
+      "n": 5,
+      "values": [
+        1.1556,
+        1.1451,
+        1.1082,
+        1.1072,
+        1.1094
+      ]
+    },
+    "paged_hierarchy_visible": {
+      "mean": 1.0,
+      "sd": 0.0,
+      "n": 5,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "paged_ratio": {
+      "mean": 9.48,
+      "sd": 0.26795522013948514,
+      "n": 5,
+      "values": [
+        9.74,
+        9.56,
+        9.2,
+        9.77,
+        9.13
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "setup": "blade3-a55",
+  "engine": "hardware",
+  "fidelity": "silicon",
+  "workload": "flush-reload",
+  "ok": true,
+  "wall_seconds": 0.4,
+  "driver_rc": 0,
+  "metrics": {
+    "flush_works": "1",
+    "pmu_available": "1",
+    "t_hit": "33.69",
+    "t_miss": "186.59",
+    "time_cohens_d": "-39.698",
+    "time_heldout_acc": "100.0",
+    "time_mean0": "34.028",
+    "time_mean1": "188.315",
+    "cycle_cohens_d": "-3.838"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/flush-reload/blade3-a55/rep-2/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/flush-reload/blade3-a55/rep-2/run.effective.sh",
+    "cpu_khz": 1200000,
+    "cpu_governor": "schedutil"
+  }
+}

@@ -1,0 +1,69 @@
+#!/usr/bin/expect -f
+# Console driver of the benchmark harness (bench.py) for QEMU setups.
+#
+# Starts the simulator, waits for the Linux login prompt, logs in, types the
+# workload's run.sh into the guest over the serial console, runs it and waits
+# for the ASILOMAR-END marker. The caller captures the output.
+#
+# Arguments (all required, positional):
+#   1  spawn command    shell command that starts the simulator
+#   2  workload run.sh  host path of the script to run in the guest
+#   3  end marker       string that ends the workload (ASILOMAR-END <name>)
+#   4  boot timeout     seconds to reach the login prompt
+#   5  work timeout     seconds for the workload to finish
+#
+# Exit: 0 if the end marker was seen with rc=0; 1 if the guest failed to boot
+#       or the workload reported a non-zero rc; 124 if the workload did not
+#       finish in time; 2 on a usage error.
+
+if {$argc != 5} { puts "usage: drive-guest.exp <spawncmd> <run.sh> <endmarker> <boot_to> <work_to>"; exit 2 }
+set spawncmd    [lindex $argv 0]
+set runsh       [lindex $argv 1]
+set endmarker   [lindex $argv 2]
+set boot_to     [lindex $argv 3]
+set work_to     [lindex $argv 4]
+
+# The script is typed line by line into the guest shell, so no rootfs rebuild
+# or shared filesystem is needed.
+set fh [open $runsh r]
+set script [read $fh]
+close $fh
+
+set timeout $boot_to
+spawn -noecho sh -c $spawncmd
+
+expect {
+	"Kernel panic"      { puts "\n!! kernel panic"; exit 1 }
+	-re "Undefined Instruction|Oops"  { puts "\n!! kernel oops"; exit 1 }
+	timeout             { puts "\n!! timeout waiting for login prompt"; exit 1 }
+	-re "login:"
+}
+send -- "root\r"
+expect {
+	timeout { puts "\n!! timeout waiting for shell"; exit 1 }
+	-re "# $"
+}
+
+# Write the script to /tmp through a quoted heredoc, so that its quoting
+# survives the console, then run it.
+send -- "cat > /tmp/run.sh <<'ASILOMAR_EOF'\r"
+foreach line [split $script "\n"] {
+	send -- "$line\r"
+}
+send -- "ASILOMAR_EOF\r"
+expect -re "# $"
+
+set timeout $work_to
+send -- "sh /tmp/run.sh\r"
+expect {
+	-re "$endmarker rc=0" {
+		puts "\n== WORKLOAD OK ($endmarker rc=0) =="
+		# Let the guest flush its output before the simulator is stopped.
+		send -- "sync\r"
+		expect -re "# $"
+		exit 0
+	}
+	-re "$endmarker rc=\[1-9\]" { puts "\n!! workload reported non-zero rc"; exit 1 }
+	# 124, not 1: the harness reports a timeout (T!) apart from a failure (F!).
+	timeout { puts "\n!! timeout waiting for workload end marker"; exit 124 }
+}

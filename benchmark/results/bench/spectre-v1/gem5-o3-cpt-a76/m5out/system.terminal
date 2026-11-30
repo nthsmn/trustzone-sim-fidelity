@@ -1,0 +1,21 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN spectre-v1
+=== Spectre v1 (bounds-check bypass) fidelity probe ===
+cpu=2 len=8 tries=2000 timerfreq=25165824 Hz
+SP evict_mode=flush thrash_kib=2048
+architectural readout control: t_touched=0.28 t_untouched=2.59 readout_works=1
+  byte 0: best=0x54 'T' score=1996 (runner-up 456)  actual=0x54 'T'  <-- RECOVERED
+  byte 1: best=0x45 'E' score=2000 (runner-up 517)  actual=0x45 'E'  <-- RECOVERED
+  byte 2: best=0x45 'E' score=2000 (runner-up 533)  actual=0x45 'E'  <-- RECOVERED
+  byte 3: best=0xa0 '?' score=460 (runner-up 422)  actual=0x6c 'l'
+  byte 4: best=0xa0 '?' score=460 (runner-up 398)  actual=0x65 'e'
+  byte 5: best=0xa0 '?' score=491 (runner-up 404)  actual=0x61 'a'
+  byte 6: best=0xa0 '?' score=478 (runner-up 406)  actual=0x6b 'k'
+  byte 7: best=0xa0 '?' score=458 (runner-up 405)  actual=0x21 '!'
+
+SP evict_mode=flush readout_works=1 timerfreq=25165824 len=8 tries=2000
+SP t_touched=0.28 t_untouched=2.59
+SP recovered=3 of 8  acc=37.5  secret_guess="TEE?????"
+SP verdict=LEAK_REPRODUCED
+ASILOMAR-END spectre-v1 rc=0
+ASILOMAR-WORKLOAD-DONE

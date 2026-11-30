@@ -1,0 +1,26 @@
+{
+  "setup": "rpi3-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "covert-channel",
+  "ok": true,
+  "wall_seconds": 1.3,
+  "driver_rc": 0,
+  "metrics": {
+    "pmu_available": "1",
+    "refill_cohens_d": "3.340",
+    "refill_heldout_acc": "97.0",
+    "time_cohens_d": "3.360",
+    "time_heldout_acc": "97.0",
+    "refill_mean0": "2951.443",
+    "refill_mean1": "2168.084",
+    "throughput_bps": "744.7"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < sim_env/results/bench/covert-channel/rpi3-a53/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/prime-count_v2",
+    "run_sh": "sim_env/results/bench/covert-channel/rpi3-a53/run.effective.sh"
+  }
+}

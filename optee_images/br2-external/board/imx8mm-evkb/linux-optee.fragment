@@ -1,0 +1,7 @@
+# OP-TEE driver: gives the normal world /dev/tee0 + /dev/teepriv0 so that
+# tee-supplicant and xtest can talk to the secure world.
+CONFIG_TEE=y
+CONFIG_OPTEE=y
+
+# SoC ID through SMCCC, exposed under /sys/devices/soc*.
+CONFIG_ARM_SMCCC_SOC_ID=y

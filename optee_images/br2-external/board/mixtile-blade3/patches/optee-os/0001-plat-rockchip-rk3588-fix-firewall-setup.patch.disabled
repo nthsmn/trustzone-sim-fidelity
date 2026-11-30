@@ -1,0 +1,36 @@
+plat-rockchip: rk3588: fix firewall setup
+
+Backport of the upstream fix (post-4.9.0) for FIREWALL_DSU_RGN being
+indexed by DDR channel instead of by region.
+
+FIREWALL_DSU_RGN(i) selects a *region* register, not a per-channel one, so
+looping it over the four DDR channels overwrote region entries 0..3 with
+this region's mapping -- destroying the region TF-A had already configured
+and making the memory it protected visible to the normal world again. Only
+the enable bits in FIREWALL_DSU_CON(i) are genuinely per channel.
+
+This matters for any measurement that depends on secure-world isolation
+actually holding.
+
+Upstream-Status: Backport
+Signed-off-by: OP-TEE Builder <builder@localhost>
+
+--- a/core/arch/arm/plat-rockchip/platform_rk3588.c
++++ b/core/arch/arm/plat-rockchip/platform_rk3588.c
+@@ -89,12 +89,12 @@
+ 	io_write32(fw_ddr_base + FIREWALL_DDR_RGN(rgn),
+ 		   RG_MAP_SECURE(ed_mb, st_mb));
+ 
++	io_write32(fw_dsu_base + FIREWALL_DSU_RGN(rgn),
++		   RG_MAP_SECURE(ed_mb, st_mb));
++
+ 	/* Map secure region in each DSU channel and enable */
+-	for (i = 0; i < DDR_CHN_CNT; i++) {
+-		io_write32(fw_dsu_base + FIREWALL_DSU_RGN(i),
+-			   RG_MAP_SECURE(ed_mb, st_mb));
++	for (i = 0; i < DDR_CHN_CNT; i++)
+ 		io_setbits32(fw_dsu_base + FIREWALL_DSU_CON(i), BIT(rgn));
+-	}
+ 
+ 	/* Enable secure region for DDR */
+ 	io_setbits32(fw_ddr_base + FIREWALL_DDR_CON, BIT(rgn));

@@ -1,0 +1,36 @@
+ASILOMAR-WORKLOAD-START
+ASILOMAR-BEGIN cache-curve
+=== Memory-hierarchy visibility curve (pointer chase) ===
+cpu=2 timerfreq=25165824 Hz range=4..4096 KiB
+
+-- geometry: dense (stride 64 B)
+      WS(KiB)      lines   ticks/access
+            4         64         0.0382
+            8        128         0.0380
+           16        256         0.0379
+           32        512         0.0380
+           64       1024         0.1477
+          128       2048         0.1553
+          256       4096         0.2651
+          512       8192         0.6308
+         1024      16384         1.2291
+         2048      32768         1.6360
+         4096      65536         1.8616
+CC geom=dense first=0.0382 last=1.8616 ratio=48.67 hierarchy_visible=1
+
+-- geometry: paged (stride 4096 B)
+      WS(KiB)      lines   ticks/access
+            4         64         0.2918
+            8        128         0.5329
+           16        256         1.0991
+           32        512         1.6495
+           64       1024         1.8666
+          128       2048         1.9898
+          256       4096         2.0588
+          512       8192         2.0879
+         1024      16384         2.1045
+         2048      32768         2.1095
+         4096      65536         2.1137
+CC geom=paged first=0.2918 last=2.1137 ratio=7.24 hierarchy_visible=1
+ASILOMAR-END cache-curve rc=0
+ASILOMAR-WORKLOAD-DONE

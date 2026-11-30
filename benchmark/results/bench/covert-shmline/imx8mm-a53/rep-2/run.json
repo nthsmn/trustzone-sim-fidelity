@@ -1,0 +1,32 @@
+{
+  "setup": "imx8mm-a53",
+  "engine": "hardware",
+  "fidelity": "silicon (ground truth)",
+  "workload": "covert-shmline",
+  "ok": true,
+  "wall_seconds": 1.5,
+  "driver_rc": 0,
+  "metrics": {
+    "time_cohens_d": "-6.244",
+    "time_heldout_acc": "98.0",
+    "t_touched": "4.250",
+    "t_untouched": "23.250",
+    "l1_cohens_d": "0.015",
+    "l1_heldout_acc": "58.0",
+    "refill_cohens_d": "-0.409",
+    "refill_heldout_acc": "100.0",
+    "ctrl_outside_acc": "52.0",
+    "ctrl_outside_d": "0.142",
+    "ctrl_noinvoke_acc": "59.0",
+    "probe_offset": "32768",
+    "nprobe": "64",
+    "stride": "64"
+  },
+  "spawn_cmd": "ssh root@<board-ip> sh -s < benchmark/results/bench/covert-shmline/imx8mm-a53/rep-2/run.effective.sh",
+  "info": {
+    "ssh_host": "<board-ip>",
+    "ssh_user": "root",
+    "ssh_dir": "/root/asilomar",
+    "run_sh": "benchmark/results/bench/covert-shmline/imx8mm-a53/rep-2/run.effective.sh"
+  }
+}
